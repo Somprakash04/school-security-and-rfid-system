@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_rfid_system/core/theme/app_button_type.dart';
-import 'package:school_rfid_system/core/theme/app_text_field.dart';
+import 'package:school_rfid_system/shared/widgets/app_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -38,12 +38,12 @@ class _LoginScreenState extends State<LoginScreen> {
               AppTextField(
                 controller: passwordController,
                 hintText: "Password",
-                prefixIcon: Icons.lock_open_outlined,
+                prefixIcon: Icons.lock_outline_rounded,
                 obscureText: true,
               ),
               // Remember Me checkbox
               SizedBox(height: 36,),
-              AppButton(text: "Login", onPressed: (){})
+              PrimaryButton(label: "Login")
             ],
           ),
         ),

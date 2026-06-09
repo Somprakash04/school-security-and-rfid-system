@@ -1,77 +1,127 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 
-enum AppButtonType {
-  primary,
-  secondary,
-}
+import '../constants/app_colors.dart';
+import '../constants/app_text_styles.dart';
 
-class AppButton extends StatelessWidget {
-  const AppButton({
+
+
+// ─────────────────────────────────────────────────────────
+//  PrimaryButton
+// ─────────────────────────────────────────────────────────
+class PrimaryButton extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final IconData? icon;
+
+  const PrimaryButton({
     super.key,
-    required this.text,
-    required this.onPressed,
-    this.type = AppButtonType.primary,
-    this.width = double.infinity,
-    this.height = 52,
+    required this.label,
+    this.onPressed,
     this.isLoading = false,
     this.icon,
   });
 
-  final String text;
-  final VoidCallback? onPressed;
-  final AppButtonType type;
-  final double width;
-  final double height;
-  final bool isLoading;
-  final IconData? icon;
-
   @override
   Widget build(BuildContext context) {
-    final style = _buttonStyle();
-
     return SizedBox(
-      width: width,
-      height: height,
+      width: double.infinity,
+      height: 52,
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
-        style: style,
         child: isLoading
-            ? const CircularProgressIndicator()
+            ? const SizedBox(
+          width: 22, height: 22,
+          child: CircularProgressIndicator(
+            strokeWidth: 2.5,
+            valueColor: AlwaysStoppedAnimation<Color>(AppColors.bgDark),
+          ),
+        )
             : Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
               Icon(icon, size: 18),
               const SizedBox(width: 8),
             ],
-            Text(text),
+            Text(label, style: AppTextStyles.buttonText),
           ],
         ),
       ),
     );
   }
+}
 
-  ButtonStyle _buttonStyle() {
-    switch (type) {
-      case AppButtonType.primary:
-        return ElevatedButton.styleFrom(
-          backgroundColor: Colors.blue,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        );
+// ─────────────────────────────────────────────────────────
+//  SecondaryButton
+// ─────────────────────────────────────────────────────────
+class SecondaryButton extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
 
-      case AppButtonType.secondary:
-        return ElevatedButton.styleFrom(
-          backgroundColor: Colors.grey.shade200,
-          foregroundColor: Colors.black,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-        );
+  const SecondaryButton({
+    super.key,
+    required this.label,
+    this.onPressed,
+  });
 
-    }
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 52,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        child: Text(label),
+      ),
+    );
+  }
+}
+// ─────────────────────────────────────────────────────────
+//  AppDivider (with label)
+// ─────────────────────────────────────────────────────────
+class LabelDivider extends StatelessWidget {
+  final String label;
+  const LabelDivider({super.key, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Expanded(child: Divider()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Text(label, style: AppTextStyles.labelSmall),
+        ),
+        const Expanded(child: Divider()),
+      ],
+    );
+  }
+}
+// ─────────────────────────────────────────────────────────
+//  BackIconButton
+// ─────────────────────────────────────────────────────────
+class BackIconButton extends StatelessWidget {
+  const BackIconButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pop(),
+      child: Container(
+        width: 40, height: 40,
+        decoration: BoxDecoration(
+          color:        AppColors.bgCardLight,
+          borderRadius: BorderRadius.circular(11),
+          border:       Border.all(color: AppColors.border),
+        ),
+        child: const Icon(
+          Icons.arrow_back_ios_new_rounded,
+          size:  16,
+          color: AppColors.textSecond,
+        ),
+      ),
+    );
   }
 }

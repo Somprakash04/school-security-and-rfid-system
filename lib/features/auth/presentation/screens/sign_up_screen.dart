@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_rfid_system/core/theme/app_button_type.dart';
-import 'package:school_rfid_system/core/theme/app_text_field.dart';
+import 'package:school_rfid_system/shared/widgets/app_text_field.dart';
 
 class SignUpScreen extends StatelessWidget {
   const SignUpScreen({super.key});
@@ -51,7 +51,8 @@ class SignUpScreen extends StatelessWidget {
                 prefixIcon: Icons.lock_clock_outlined,
               ),
               SizedBox(height: 36,),
-              AppButton(text: "Sign Up", onPressed: (){})
+              // AppButton(text: "Sign Up", onPressed: (){})
+              PrimaryButton(label: "Sign Up")
             ],
           ),
         ),
