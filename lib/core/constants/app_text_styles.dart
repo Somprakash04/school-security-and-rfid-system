@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'app_colors.dart';
+import 'package:school_rfid_system/core/constants/app_colors.dart';
 
 class AppTextStyles {
   AppTextStyles._();

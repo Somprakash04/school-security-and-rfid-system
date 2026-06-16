@@ -2,8 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:school_rfid_system/core/theme/app_button_type.dart';
-import '../../../../core/constants/app_colors.dart';
-import '../../../../core/constants/app_text_styles.dart';
+import 'package:school_rfid_system/features/auth/presentation/screens/login_screen.dart';
+import 'package:school_rfid_system/core/constants/app_colors.dart';
+import 'package:school_rfid_system/core/constants/app_text_styles.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -51,7 +52,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   void _goToLogin() {
     // context.go('/auth/login');
-    Navigator.of(context).pushReplacementNamed('/auth/login');
+    // Navigator.of(context).pushReplacementNamed('/auth/login');
+    Navigator.pushReplacement(context, MaterialPageRoute(builder:
+        (_) => const LoginScreen()));
   }
 
   @override
@@ -172,7 +175,7 @@ class _OnboardPageView extends StatelessWidget {
               border:       Border.all(color: AppColors.borderLight),
               boxShadow: [
                 BoxShadow(
-                  color:        AppColors.primary.withOpacity(0.12),
+                  color:        AppColors.primary.withValues(alpha: 0.12),
                   blurRadius:   48,
                   spreadRadius: 4,
                   offset:       const Offset(0, 8),

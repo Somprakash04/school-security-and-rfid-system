@@ -14,7 +14,6 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     final userNameController = TextEditingController();
     final passwordController = TextEditingController();
-    bool rememberMe = false;
     return Scaffold(
       appBar: AppBar(title: Text("Login Screen")),
       body: Center(
