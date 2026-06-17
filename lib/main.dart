@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_rfid_system/features/auth/presentation/screens/login_screen.dart';
 import 'package:school_rfid_system/features/auth/presentation/screens/onboarding_screen.dart';
 import 'package:school_rfid_system/features/auth/presentation/screens/sign_up_screen.dart';
+import 'package:school_rfid_system/features/auth/presentation/screens/splash_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -67,7 +68,7 @@ class MyHomePage extends StatelessWidget {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const OnboardingScreen()),
+                  MaterialPageRoute(builder: (_) => const SplashScreen()),
                 );
               },
               child: Text("practice"),
