@@ -1,10 +1,9 @@
-// lib/features/auth/presentation/screens/onboarding_screen.dart
-
 import 'package:flutter/material.dart';
-import 'package:school_rfid_system/core/theme/app_button_type.dart';
-import 'package:school_rfid_system/features/auth/presentation/screens/login_screen.dart';
+import 'package:go_router/go_router.dart';
+import 'package:school_rfid_system/core/constants/app_constants.dart';
 import 'package:school_rfid_system/core/constants/app_colors.dart';
 import 'package:school_rfid_system/core/constants/app_text_styles.dart';
+import 'package:school_rfid_system/shared/widgets/shared_widgets.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -20,22 +19,28 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   static const List<_OnboardPage> _pages = [
     _OnboardPage(
-      icon:     Icons.nfc_rounded,
-      title:    'Instant RFID\nAttendance',
-      subtitle: 'Students tap their RFID card at the gate. Attendance is marked automatically in under a second.',
-      tag:      'SMART ATTENDANCE',
+      icon: Icons.nfc_rounded,
+      title: 'Instant RFID\nAttendance',
+      subtitle:
+          'Students tap their RFID card at the gate. Attendance '
+          'is marked automatically in under a second.',
+      tag: 'SMART ATTENDANCE',
     ),
     _OnboardPage(
-      icon:     Icons.notifications_active_rounded,
-      title:    'Real-Time\nParent Alerts',
-      subtitle: 'Parents receive an instant push notification every time their child enters or exits school.',
-      tag:      'LIVE NOTIFICATIONS',
+      icon: Icons.notifications_active_rounded,
+      title: 'Real-Time\nParent Alerts',
+      subtitle:
+          'Parents receive an instant push notification every time '
+          'their child enters or exits school.',
+      tag: 'LIVE NOTIFICATIONS',
     ),
     _OnboardPage(
-      icon:     Icons.security_rounded,
-      title:    'Complete\nSchool Security',
-      subtitle: 'Unknown card scans trigger instant security alerts. Full audit logs for every entry and exit.',
-      tag:      'SECURITY FIRST',
+      icon: Icons.security_rounded,
+      title: 'Complete\nSchool Security',
+      subtitle:
+          'Unknown card scans trigger instant security alerts. Full '
+          'audit logs for every entry and exit.',
+      tag: 'SECURITY FIRST',
     ),
   ];
 
@@ -43,7 +48,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     if (_currentPage < _pages.length - 1) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 400),
-        curve:    Curves.easeInOut,
+        curve: Curves.easeInOut,
       );
     } else {
       _goToLogin();
@@ -51,10 +56,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   }
 
   void _goToLogin() {
-    // context.go('/auth/login');
-    // Navigator.of(context).pushReplacementNamed('/auth/login');
-    Navigator.pushReplacement(context, MaterialPageRoute(builder:
-        (_) => const LoginScreen()));
+    context.go(RouteNames.login);
   }
 
   @override
@@ -92,8 +94,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               child: PageView.builder(
                 controller: _pageController,
                 onPageChanged: (i) => setState(() => _currentPage = i),
-                itemCount:     _pages.length,
-                itemBuilder:   (_, i) => _OnboardPageView(page: _pages[i]),
+                itemCount: _pages.length,
+                itemBuilder: (_, i) => _OnboardPageView(page: _pages[i]),
               ),
             ),
 
@@ -107,10 +109,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(
                       _pages.length,
-                          (i) => AnimatedContainer(
+                      (i) => AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
                         margin: const EdgeInsets.symmetric(horizontal: 4),
-                        width:  _currentPage == i ? 24 : 7,
+                        width: _currentPage == i ? 24 : 7,
                         height: 7,
                         decoration: BoxDecoration(
                           color: _currentPage == i
@@ -125,10 +127,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   const SizedBox(height: 28),
 
                   PrimaryButton(
-                    label:     _currentPage == _pages.length - 1
+                    label: _currentPage == _pages.length - 1
                         ? 'Get Started'
                         : 'Next',
-                    icon:      _currentPage == _pages.length - 1
+                    icon: _currentPage == _pages.length - 1
                         ? Icons.check_rounded
                         : Icons.arrow_forward_rounded,
                     onPressed: _nextPage,
@@ -137,7 +139,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   if (_currentPage < _pages.length - 1) ...[
                     const SizedBox(height: 12),
                     SecondaryButton(
-                      label:     'Sign In Instead',
+                      label: 'Sign In Instead',
                       onPressed: _goToLogin,
                     ),
                   ],
@@ -167,26 +169,22 @@ class _OnboardPageView extends StatelessWidget {
         children: [
           // ── Illustration card ──────────────────────────
           Container(
-            width:  180,
+            width: 180,
             height: 180,
             decoration: BoxDecoration(
-              color:        AppColors.bgCard,
+              color: AppColors.bgCard,
               borderRadius: BorderRadius.circular(40),
-              border:       Border.all(color: AppColors.borderLight),
+              border: Border.all(color: AppColors.borderLight),
               boxShadow: [
                 BoxShadow(
-                  color:        AppColors.primary.withValues(alpha: 0.12),
-                  blurRadius:   48,
+                  color: AppColors.primary.withValues(alpha: 0.12),
+                  blurRadius: 48,
                   spreadRadius: 4,
-                  offset:       const Offset(0, 8),
+                  offset: const Offset(0, 8),
                 ),
               ],
             ),
-            child: Icon(
-              page.icon,
-              size:  72,
-              color: AppColors.primary,
-            ),
+            child: Icon(page.icon, size: 72, color: AppColors.primary),
           ),
 
           const SizedBox(height: 48),
@@ -195,16 +193,16 @@ class _OnboardPageView extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
-              color:        AppColors.primaryDim,
+              color: AppColors.primaryDim,
               borderRadius: BorderRadius.circular(100),
-              border:       Border.all(color: AppColors.primaryGlow),
+              border: Border.all(color: AppColors.primaryGlow),
             ),
             child: Text(
               page.tag,
               style: AppTextStyles.labelSmall.copyWith(
-                color:         AppColors.primary,
+                color: AppColors.primary,
                 letterSpacing: 0.14,
-                fontWeight:    FontWeight.w700,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
@@ -215,7 +213,7 @@ class _OnboardPageView extends StatelessWidget {
           Text(
             page.title,
             textAlign: TextAlign.center,
-            style:     AppTextStyles.displayMedium,
+            style: AppTextStyles.displayMedium,
           ),
 
           const SizedBox(height: 16),
@@ -224,7 +222,7 @@ class _OnboardPageView extends StatelessWidget {
           Text(
             page.subtitle,
             textAlign: TextAlign.center,
-            style:     AppTextStyles.bodyMedium,
+            style: AppTextStyles.bodyMedium,
           ),
         ],
       ),
@@ -234,9 +232,9 @@ class _OnboardPageView extends StatelessWidget {
 
 class _OnboardPage {
   final IconData icon;
-  final String   title;
-  final String   subtitle;
-  final String   tag;
+  final String title;
+  final String subtitle;
+  final String tag;
 
   const _OnboardPage({
     required this.icon,

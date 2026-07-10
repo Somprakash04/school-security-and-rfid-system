@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:school_rfid_system/core/constants/app_colors.dart';
-import 'package:school_rfid_system/core/constants/app_text_styles.dart';
+import 'app_colors.dart';
+import 'app_text_styles.dart';
 
 class AppTheme {
   AppTheme._();

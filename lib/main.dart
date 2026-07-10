@@ -1,81 +1,41 @@
+
 import 'package:flutter/material.dart';
-import 'package:school_rfid_system/features/auth/presentation/screens/login_screen.dart';
-import 'package:school_rfid_system/features/auth/presentation/screens/onboarding_screen.dart';
-import 'package:school_rfid_system/features/auth/presentation/screens/sign_up_screen.dart';
-import 'package:school_rfid_system/features/auth/presentation/screens/splash_screen.dart';
+import 'package:flutter/services.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+import 'package:school_rfid_system/app.dart';
+import 'package:school_rfid_system/core/di/injection.dart';
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+// ── Firebase (uncomment when configured) ────────────────
+// import 'package:firebase_core/firebase_core.dart';
+// import 'firebase_options.dart';
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      debugShowCheckedModeBanner: false,
-      home: const MyHomePage(title: 'School Security & Attendance RFID'),
-    );
-  }
-}
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key, required this.title});
-  final String title;
+  // ── Firebase init ──────────────────────────────────────
+  // await Firebase.initializeApp(
+  //   options: DefaultFirebaseOptions.currentPlatform,
+  // );
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(title),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: .center,
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const SignUpScreen()),
-                );
-              },
-              child: Text("Sign Up Button"),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const LoginScreen()),
-                );
-              },
-              child: Text("Login"),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const OnboardingScreen()),
-                );
-              },
-              child: Text("Onboarding"),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const SplashScreen()),
-                );
-              },
-              child: Text("practice"),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  // ── Lock orientation to portrait ───────────────────────
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+
+  // ── System UI overlay style ────────────────────────────
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor:          Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      systemNavigationBarColor:Color(0xFF0A0F1E),
+      systemNavigationBarIconBrightness: Brightness.light,
+    ),
+  );
+
+  // ── Dependency injection ───────────────────────────────
+  await setupDependencies();
+
+  // ── Run app ─────────────────────────────────────────────
+  runApp(const EduGuardApp());
 }
