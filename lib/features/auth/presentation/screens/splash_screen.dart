@@ -1,5 +1,3 @@
-// lib/features/auth/presentation/screens/splash_screen.dart
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:school_rfid_system/features/auth/presentation/bloc/auth_bloc.dart';
