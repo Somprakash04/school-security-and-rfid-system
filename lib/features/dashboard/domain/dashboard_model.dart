@@ -105,15 +105,15 @@ class RecentScan {
 
   static List<RecentScan> get mockList => [
     RecentScan(
-      id: 1, studentName: 'Aisha Khan',
-      rollNumber: '2024-081', className: 'Class 8-B',
+      id: 1, studentName: 'Arun',
+      rollNumber: '2024-081', className: 'CSE I-B',
       scanType: ScanType.entry,
       scannedAt: DateTime.now().subtract(const Duration(minutes: 3)),
       gate: 'Main Gate',
     ),
     RecentScan(
-      id: 2, studentName: 'Bilal Ahmed',
-      rollNumber: '2024-045', className: 'Class 6-A',
+      id: 2, studentName: 'Dev',
+      rollNumber: '2024-045', className: 'CSE II-A',
       scanType: ScanType.entry,
       scannedAt: DateTime.now().subtract(const Duration(minutes: 7)),
       gate: 'Main Gate',
@@ -127,15 +127,15 @@ class RecentScan {
       isUnknown: true,
     ),
     RecentScan(
-      id: 4, studentName: 'Sara Malik',
-      rollNumber: '2024-112', className: 'Class 10-A',
+      id: 4, studentName: 'Arun',
+      rollNumber: '2024-112', className: 'CSE II-A',
       scanType: ScanType.exit,
       scannedAt: DateTime.now().subtract(const Duration(minutes: 18)),
       gate: 'Main Gate',
     ),
     RecentScan(
-      id: 5, studentName: 'Hassan Raza',
-      rollNumber: '2024-067', className: 'Class 7-C',
+      id: 5, studentName: 'Karan',
+      rollNumber: '2024-067', className: 'CSE III-C',
       scanType: ScanType.entry,
       scannedAt: DateTime.now().subtract(const Duration(minutes: 25)),
       gate: 'Main Gate',
@@ -161,3 +161,18 @@ class QuickAction {
   });
 }
 
+class StatCardData {
+  final String label;
+  final String value;
+  final IconData icon;
+  final Color color;
+  final String? badge;
+
+  const StatCardData({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.color,
+    this.badge,
+  });
+}

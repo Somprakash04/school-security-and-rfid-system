@@ -54,14 +54,14 @@ class AppRouter {
 
       // ── Global redirect guard ──────────────────────────
       redirect: (context, state) {
-        final authState    = authBloc.state;
-        final isAuth       = authState is AuthAuthenticated;
-        final isLoading    = authState is AuthLoading || authState is AuthInitial;
-        final loc          = state.matchedLocation;
+        final authState = authBloc.state;
+        final isAuth = authState is AuthAuthenticated;
+        final isLoading = authState is AuthLoading || authState is AuthInitial;
+        final loc = state.matchedLocation;
 
-        final isAuthRoute   = loc.startsWith('/auth');
-        final isSplash      = loc == RouteNames.splash;
-        final isOnboarding  = loc == RouteNames.onboarding;
+        final isAuthRoute = loc.startsWith('/auth');
+        final isSplash = loc == RouteNames.splash;
+        final isOnboarding = loc == RouteNames.onboarding;
 
         // 1. Still initialising — stay on splash no matter what
         if (isLoading) return isSplash ? null : RouteNames.splash;
@@ -69,7 +69,7 @@ class AppRouter {
         // 2. Authenticated — leave splash/onboarding/auth screens
         if (isAuth) {
           if (isSplash || isOnboarding || isAuthRoute) {
-            return _homeForRole((authState as AuthAuthenticated).user.role);
+            return _homeForRole((authState).user.role);
           }
           return null;
         }
@@ -84,40 +84,39 @@ class AppRouter {
       },
 
       routes: [
-
         // ── Splash ─────────────────────────────────────
         GoRoute(
-          path:    RouteNames.splash,
-          name:    'splash',
+          path: RouteNames.splash,
+          name: 'splash',
           builder: (_, _) => const SplashScreen(),
         ),
 
         // ── Onboarding ─────────────────────────────────
         GoRoute(
-          path:    RouteNames.onboarding,
-          name:    'onboarding',
+          path: RouteNames.onboarding,
+          name: 'onboarding',
           builder: (_, _) => const OnboardingScreen(),
         ),
 
         // ── Auth routes ─────────────────────────────────
         GoRoute(
-          path:    RouteNames.login,
-          name:    'login',
+          path: RouteNames.login,
+          name: 'login',
           builder: (_, _) => const LoginScreen(),
         ),
         GoRoute(
-          path:    RouteNames.forgotPassword,
-          name:    'forgot-password',
+          path: RouteNames.forgotPassword,
+          name: 'forgot-password',
           builder: (_, _) => const ForgotPasswordScreen(),
         ),
         GoRoute(
-          path:    RouteNames.otp,
-          name:    'otp',
+          path: RouteNames.otp,
+          name: 'otp',
           builder: (_, state) {
-            final email   = state.uri.queryParameters['email'] ?? '';
+            final email = state.uri.queryParameters['email'] ?? '';
             final purpose = state.uri.queryParameters['purpose'] ?? 'reset';
             return OtpScreen(
-              email:      email,
+              email: email,
               otpPurpose: purpose == 'reset'
                   ? OtpPurpose.passwordReset
                   : OtpPurpose.phoneVerification,
@@ -125,56 +124,54 @@ class AppRouter {
           },
         ),
         GoRoute(
-          path:    RouteNames.resetPassword,
-          name:    'reset-password',
+          path: RouteNames.resetPassword,
+          name: 'reset-password',
           builder: (_, state) => ResetPasswordScreen(
             email: state.uri.queryParameters['email'] ?? '',
-            otp:   state.uri.queryParameters['otp']   ?? '',
+            otp: state.uri.queryParameters['otp'] ?? '',
           ),
         ),
 
         // ── Admin shell ─────────────────────────────────
         ShellRoute(
-          builder: (context, routerState, child) => MainShell(
-            role:  UserRole.admin,
-            child: child,
-          ),
+          builder: (context, routerState, child) =>
+              MainShell(role: UserRole.admin, child: child),
           routes: [
             GoRoute(
-              path:    RouteNames.adminDashboard,
-              name:    'admin-dashboard',
+              path: RouteNames.adminDashboard,
+              name: 'admin-dashboard',
               builder: (_, __) => const AdminDashboardScreen(),
             ),
             GoRoute(
-              path:    RouteNames.adminStudents,
-              name:    'admin-students',
+              path: RouteNames.adminStudents,
+              name: 'admin-students',
               builder: (_, __) => const StudentListScreen(),
               routes: [
                 GoRoute(
-                  path:    'add',
-                  name:    'admin-add-student',
+                  path: 'add',
+                  name: 'admin-add-student',
                   builder: (_, _) => const AddEditStudentScreen(),
                 ),
               ],
             ),
             GoRoute(
-              path:    RouteNames.adminLiveFeed,
-              name:    'admin-live',
+              path: RouteNames.adminLiveFeed,
+              name: 'admin-live',
               builder: (_, _) => const LiveFeedScreen(),
             ),
             GoRoute(
-              path:    RouteNames.adminReports,
-              name:    'admin-reports',
+              path: RouteNames.adminReports,
+              name: 'admin-reports',
               builder: (_, _) => const ReportsScreen(),
             ),
             GoRoute(
-              path:    RouteNames.adminDevices,
-              name:    'admin-devices',
+              path: RouteNames.adminDevices,
+              name: 'admin-devices',
               builder: (_, _) => const DevicesScreen(),
             ),
             GoRoute(
-              path:    RouteNames.adminSecurity,
-              name:    'admin-security',
+              path: RouteNames.adminSecurity,
+              name: 'admin-security',
               builder: (_, __) => const SecurityScreen(),
             ),
           ],
@@ -182,26 +179,23 @@ class AppRouter {
 
         // ── Teacher shell ───────────────────────────────
         ShellRoute(
-          builder: (context, routerState, child) => MainShell(
-            role:  UserRole.teacher,
-            child: child,
-          ),
+          builder: (context, routerState, child) =>
+              MainShell(role: UserRole.teacher, child: child),
           routes: [
             GoRoute(
-              path:    RouteNames.teacherDashboard,
-              name:    'teacher-dashboard',
+              path: RouteNames.teacherDashboard,
+              name: 'teacher-dashboard',
               builder: (_, _) => const LiveFeedScreen(),
             ),
             GoRoute(
-              path:    RouteNames.teacherAttendance,
-              name:    'teacher-attendance',
-              builder: (_, _) => const MarkAttendanceScreen(
-                className: 'Class 8-B',
-              ),
+              path: RouteNames.teacherAttendance,
+              name: 'teacher-attendance',
+              builder: (_, _) =>
+                  const MarkAttendanceScreen(className: 'Class 8-B'),
             ),
             GoRoute(
-              path:    RouteNames.teacherStudents,
-              name:    'teacher-students',
+              path: RouteNames.teacherStudents,
+              name: 'teacher-students',
               builder: (_, _) => const StudentListScreen(),
             ),
           ],
@@ -209,19 +203,17 @@ class AppRouter {
 
         // ── Parent shell ────────────────────────────────
         ShellRoute(
-          builder: (context, routerState, child) => MainShell(
-            role:  UserRole.parent,
-            child: child,
-          ),
+          builder: (context, routerState, child) =>
+              MainShell(role: UserRole.parent, child: child),
           routes: [
             GoRoute(
-              path:    RouteNames.parentHome,
-              name:    'parent-home',
+              path: RouteNames.parentHome,
+              name: 'parent-home',
               builder: (_, _) => const LiveFeedScreen(),
             ),
             GoRoute(
-              path:    RouteNames.parentHistory,
-              name:    'parent-history',
+              path: RouteNames.parentHistory,
+              name: 'parent-history',
               builder: (_, __) => const AttendanceLogScreen(),
             ),
           ],
@@ -229,14 +221,17 @@ class AppRouter {
 
         // ── Student shell ───────────────────────────────
         ShellRoute(
-          builder: (context, routerState, child) => MainShell(
-            role:  UserRole.student,
-            child: child,
-          ),
+          builder: (context, routerState, child) =>
+              MainShell(role: UserRole.student, child: child),
           routes: [
             GoRoute(
-              path:    RouteNames.studentHome,
-              name:    'student-home',
+              path: RouteNames.studentHome,
+              name: 'student-home',
+              builder: (_, _) => const AttendanceLogScreen(),
+            ),
+            GoRoute(
+              path: RouteNames.studentAttendance,
+              name: 'student-attendance',
               builder: (_, _) => const AttendanceLogScreen(),
             ),
           ],
@@ -244,20 +239,20 @@ class AppRouter {
 
         // ── Common routes (all roles) ───────────────────
         GoRoute(
-          path:    RouteNames.notifications,
-          name:    'notifications',
+          path: RouteNames.notifications,
+          name: 'notifications',
           builder: (_, _) => const NotificationScreen(),
           routes: [
             GoRoute(
-              path:    'settings',
-              name:    'notif-settings',
+              path: 'settings',
+              name: 'notif-settings',
               builder: (_, _) => const NotificationSettingsScreen(),
             ),
           ],
         ),
         GoRoute(
-          path:    RouteNames.profile,
-          name:    'profile',
+          path: RouteNames.profile,
+          name: 'profile',
           builder: (_, _) => const ProfileScreen(),
         ),
       ],
@@ -269,13 +264,15 @@ class AppRouter {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.error_outline_rounded,
-                size: 64, color: AppColors.error),
+              const Icon(
+                Icons.error_outline_rounded,
+                size: 64,
+                color: AppColors.error,
+              ),
               const SizedBox(height: 16),
               Text('Page not found', style: AppTextStyles.headlineMedium),
               const SizedBox(height: 8),
-              Text(state.error?.message ?? '',
-                style: AppTextStyles.bodyMedium),
+              Text(state.error?.message ?? '', style: AppTextStyles.bodyMedium),
               const SizedBox(height: 24),
               ElevatedButton(
                 onPressed: () => context.go(RouteNames.splash),
@@ -290,10 +287,14 @@ class AppRouter {
 
   static String _homeForRole(UserRole role) {
     switch (role) {
-      case UserRole.admin:   return RouteNames.adminDashboard;
-      case UserRole.teacher: return RouteNames.teacherDashboard;
-      case UserRole.parent:  return RouteNames.parentHome;
-      case UserRole.student: return RouteNames.studentHome;
+      case UserRole.admin:
+        return RouteNames.adminDashboard;
+      case UserRole.teacher:
+        return RouteNames.teacherDashboard;
+      case UserRole.parent:
+        return RouteNames.parentHome;
+      case UserRole.student:
+        return RouteNames.studentHome;
     }
   }
 }

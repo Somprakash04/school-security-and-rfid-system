@@ -119,8 +119,8 @@ class ScanEvent {
       scanType: ScanType.entry,
       scannedAt: DateTime.now().subtract(const Duration(seconds: 20)),
       gateName: 'Main Gate', deviceId: 1,
-      studentId: 1, studentName: 'Aisha Khan',
-      rollNumber: '2024-081', className: 'Class 8-B',
+      studentId: 1, studentName: 'Arun',
+      rollNumber: '2024-081', className: 'CSE I-B',
     ),
     ScanEvent(
       id: '2', cardUid: 'B4C1D355',
@@ -149,16 +149,16 @@ class ScanEvent {
       scanType: ScanType.exit,
       scannedAt: DateTime.now().subtract(const Duration(minutes: 14)),
       gateName: 'Main Gate', deviceId: 1,
-      studentId: 4, studentName: 'Hassan Raza',
-      rollNumber: '2024-067', className: 'Class 7-C',
+      studentId: 4, studentName: 'Karan',
+      rollNumber: '2024-067', className: 'CSE III-C',
     ),
     ScanEvent(
       id: '6', cardUid: 'A3F9B244',
       scanType: ScanType.entry,
       scannedAt: DateTime.now().subtract(const Duration(minutes: 20)),
       gateName: 'Main Gate', deviceId: 1,
-      studentId: 3, studentName: 'Sara Malik',
-      rollNumber: '2024-112', className: 'Class 10-A',
+      studentId: 3, studentName: 'Arun',
+      rollNumber: '2024-112', className: 'CSE II-A',
     ),
   ];
 }
@@ -210,31 +210,31 @@ class AttendanceRecord {
 
   static List<AttendanceRecord> get mockDailyLog => [
     AttendanceRecord(
-      id: 1, studentId: 1, studentName: 'Aisha Khan',
-      rollNumber: '2024-081', className: 'Class 8-B',
+      id: 1, studentId: 1, studentName: 'Arun',
+      rollNumber: '2024-081', className: 'CSE I-B',
       date: DateTime.now(), status: AttendanceStatus.present,
       entryTime: '07:52', exitTime: null,
     ),
     AttendanceRecord(
-      id: 2, studentId: 2, studentName: 'Bilal Ahmed',
-      rollNumber: '2024-045', className: 'Class 6-A',
+      id: 2, studentId: 2, studentName: 'Dev',
+      rollNumber: '2024-045', className: 'CSE II-A',
       date: DateTime.now(), status: AttendanceStatus.present,
       entryTime: '07:58', exitTime: null,
     ),
     AttendanceRecord(
-      id: 3, studentId: 3, studentName: 'Sara Malik',
-      rollNumber: '2024-112', className: 'Class 10-A',
+      id: 3, studentId: 3, studentName: 'Arun',
+      rollNumber: '2024-112', className: 'CSE II-A',
       date: DateTime.now(), status: AttendanceStatus.late,
       entryTime: '08:22', exitTime: null,
     ),
     AttendanceRecord(
-      id: 4, studentId: 4, studentName: 'Hassan Raza',
-      rollNumber: '2024-067', className: 'Class 7-C',
+      id: 4, studentId: 4, studentName: 'Karan',
+      rollNumber: '2024-067', className: 'CSE III-C',
       date: DateTime.now(), status: AttendanceStatus.absent,
     ),
     AttendanceRecord(
       id: 5, studentId: 5, studentName: 'Zara Hussain',
-      rollNumber: '2024-033', className: 'Class 5-B',
+      rollNumber: '2024-033', className: 'CSE III-B',
       date: DateTime.now(), status: AttendanceStatus.present,
       entryTime: '07:45', exitTime: null,
     ),

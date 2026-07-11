@@ -35,8 +35,8 @@ class _StudentListScreenState extends State<StudentListScreen> {
 
   void _openFilterSheet(BuildContext context, StudentFilter current) {
     showModalBottomSheet(
-      context:           context,
-      backgroundColor:   AppColors.bgCard,
+      context: context,
+      backgroundColor: AppColors.bgCard,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -51,31 +51,13 @@ class _StudentListScreenState extends State<StudentListScreen> {
   void _confirmDelete(BuildContext context, StudentModel student) {
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
-        backgroundColor: AppColors.bgCard,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        title: Text('Delete Student', style: AppTextStyles.titleLarge),
-        content: Text(
-          'Are you sure you want to delete ${student.name}? This action cannot be undone.',
-          style: AppTextStyles.bodyMedium,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text('Cancel',
-              style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textSecond)),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              context.read<StudentBloc>().add(DeleteStudent(student.id));
-            },
-            child: Text('Delete',
-              style: AppTextStyles.bodyMedium.copyWith(
-                color: AppColors.error, fontWeight: FontWeight.w700,
-              )),
-          ),
-        ],
+      builder: (_) => AppConfirmDialog(
+        title: 'Delete Student',
+        message:
+            'Are you sure you want to delete ${student.name}? This action cannot be undone.',
+        confirmLabel: 'Delete',
+        onConfirm: () =>
+            context.read<StudentBloc>().add(DeleteStudent(student.id)),
       ),
     );
   }
@@ -87,9 +69,9 @@ class _StudentListScreenState extends State<StudentListScreen> {
         if (state is StudentActionSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content:         Text(state.message),
+              content: Text(state.message),
               backgroundColor: AppColors.success,
-              behavior:        SnackBarBehavior.floating,
+              behavior: SnackBarBehavior.floating,
             ),
           );
         }
@@ -111,8 +93,10 @@ class _StudentListScreenState extends State<StudentListScreen> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Students',
-                                style: AppTextStyles.displayMedium),
+                              Text(
+                                'Students',
+                                style: AppTextStyles.displayMedium,
+                              ),
                               if (state is StudentLoaded)
                                 Text(
                                   '${state.filteredStudents.length} of ${state.allStudents.length} students',
@@ -134,20 +118,27 @@ class _StudentListScreenState extends State<StudentListScreen> {
                             ),
                             child: Container(
                               height: 42,
-                              padding: const EdgeInsets.symmetric(horizontal: 14),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                              ),
                               decoration: BoxDecoration(
-                                color:        AppColors.primary,
+                                color: AppColors.primary,
                                 borderRadius: BorderRadius.circular(11),
                               ),
                               child: Row(
                                 children: [
-                                  const Icon(Icons.person_add_rounded,
-                                    size: 17, color: AppColors.bgDark),
+                                  const Icon(
+                                    Icons.person_add_rounded,
+                                    size: 17,
+                                    color: AppColors.bgDark,
+                                  ),
                                   const SizedBox(width: 6),
-                                  Text('Add',
+                                  Text(
+                                    'Add',
                                     style: AppTextStyles.buttonText.copyWith(
                                       fontSize: 13,
-                                    )),
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
@@ -158,7 +149,7 @@ class _StudentListScreenState extends State<StudentListScreen> {
 
                       // Search bar
                       StudentSearchBar(
-                        controller:      _searchCtrl,
+                        controller: _searchCtrl,
                         onChanged: (q) =>
                             context.read<StudentBloc>().add(SearchStudents(q)),
                         onFilterTap: () {
@@ -175,7 +166,7 @@ class _StudentListScreenState extends State<StudentListScreen> {
                       // Active filter chips
                       if (state is StudentLoaded && !state.activeFilter.isEmpty)
                         FilterChipRow(
-                          filter:       state.activeFilter,
+                          filter: state.activeFilter,
                           onClear: () =>
                               context.read<StudentBloc>().add(ClearFilter()),
                           onShowFilter: () =>
@@ -187,57 +178,62 @@ class _StudentListScreenState extends State<StudentListScreen> {
 
                 // ── Body ────────────────────────────────────
                 Expanded(
-                  child: Builder(builder: (context) {
-                    if (state is StudentLoading) {
-                      return const Center(
-                        child: CircularProgressIndicator(color: AppColors.primary),
-                      );
-                    }
-
-                    if (state is StudentLoaded) {
-                      if (state.filteredStudents.isEmpty) {
-                        return EmptyStudentState(
-                          isFiltered: !state.activeFilter.isEmpty ||
-                              _searchCtrl.text.isNotEmpty,
-                          onAdd: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => BlocProvider.value(
-                                value: context.read<StudentBloc>(),
-                                child: const AddEditStudentScreen(),
-                              ),
-                            ),
+                  child: Builder(
+                    builder: (context) {
+                      if (state is StudentLoading) {
+                        return const Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.primary,
                           ),
                         );
                       }
 
-                      return ListView.builder(
-                        padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
-                        itemCount: state.filteredStudents.length,
-                        itemBuilder: (_, i) {
-                          final student = state.filteredStudents[i];
-                          return StudentListTile(
-                            student: student,
-                            onTap: () => Navigator.push(
+                      if (state is StudentLoaded) {
+                        if (state.filteredStudents.isEmpty) {
+                          return EmptyStudentState(
+                            isFiltered:
+                                !state.activeFilter.isEmpty ||
+                                _searchCtrl.text.isNotEmpty,
+                            onAdd: () => Navigator.push(
                               context,
                               MaterialPageRoute(
                                 builder: (_) => BlocProvider.value(
                                   value: context.read<StudentBloc>(),
-                                  child: StudentProfileScreen(
-                                    student: student,
-                                  ),
+                                  child: const AddEditStudentScreen(),
                                 ),
                               ),
                             ),
-                            onLongPress: () =>
-                                _confirmDelete(context, student),
                           );
-                        },
-                      );
-                    }
+                        }
 
-                    return const SizedBox.shrink();
-                  }),
+                        return ListView.builder(
+                          padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
+                          itemCount: state.filteredStudents.length,
+                          itemBuilder: (_, i) {
+                            final student = state.filteredStudents[i];
+                            return StudentListTile(
+                              student: student,
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => BlocProvider.value(
+                                    value: context.read<StudentBloc>(),
+                                    child: StudentProfileScreen(
+                                      student: student,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              onLongPress: () =>
+                                  _confirmDelete(context, student),
+                            );
+                          },
+                        );
+                      }
+
+                      return const SizedBox.shrink();
+                    },
+                  ),
                 ),
               ],
             ),
@@ -260,40 +256,42 @@ class _FilterBottomSheet extends StatefulWidget {
 }
 
 class _FilterBottomSheetState extends State<_FilterBottomSheet> {
-  late int?           _grade;
-  late String?        _section;
+  late int? _grade;
+  late String? _section;
   late StudentStatus? _status;
-  late bool?          _hasRfid;
+  late bool? _hasRfid;
 
-  static const _grades    = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-  static const _sections  = ['A', 'B', 'C', 'D'];
+  static const _grades = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  static const _sections = ['A', 'B', 'C', 'D'];
 
   @override
   void initState() {
     super.initState();
-    _grade   = widget.current.grade;
+    _grade = widget.current.grade;
     _section = widget.current.section;
-    _status  = widget.current.status;
+    _status = widget.current.status;
     _hasRfid = widget.current.hasRfid;
   }
 
   void _apply() {
     context.read<StudentBloc>().add(
-      FilterStudents(StudentFilter(
-        grade:   _grade,
-        section: _section,
-        status:  _status,
-        hasRfid: _hasRfid,
-      )),
+      FilterStudents(
+        StudentFilter(
+          grade: _grade,
+          section: _section,
+          status: _status,
+          hasRfid: _hasRfid,
+        ),
+      ),
     );
     Navigator.pop(context);
   }
 
   void _reset() {
     setState(() {
-      _grade   = null;
+      _grade = null;
       _section = null;
-      _status  = null;
+      _status = null;
       _hasRfid = null;
     });
   }
@@ -302,37 +300,26 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        24, 20, 24,
+        24,
+        20,
+        24,
         MediaQuery.of(context).viewInsets.bottom + 32,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Handle
-          Center(
-            child: Container(
-              width:  40, height: 4,
-              margin: const EdgeInsets.only(bottom: 20),
-              decoration: BoxDecoration(
-                color:        AppColors.border,
-                borderRadius: BorderRadius.circular(2),
+          BottomSheetHeader(
+            title: 'Filter Students',
+            trailing: TextButton(
+              onPressed: _reset,
+              child: Text(
+                'Reset',
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.error,
+                ),
               ),
             ),
-          ),
-
-          // Title
-          Row(
-            children: [
-              Text('Filter Students',
-                style: AppTextStyles.titleLarge.copyWith(fontWeight: FontWeight.w700)),
-              const Spacer(),
-              TextButton(
-                onPressed: _reset,
-                child: Text('Reset',
-                  style: AppTextStyles.bodyMedium.copyWith(color: AppColors.error)),
-              ),
-            ],
           ),
           const SizedBox(height: 20),
 
@@ -340,9 +327,9 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
           Text('GRADE', style: AppTextStyles.labelLarge),
           const SizedBox(height: 10),
           _WrapSelector<int>(
-            items:    _grades,
+            items: _grades,
             selected: _grade,
-            label:    (g) => 'Grade $g',
+            label: (g) => 'Grade $g',
             onSelect: (g) => setState(() => _grade = _grade == g ? null : g),
           ),
           const SizedBox(height: 20),
@@ -351,10 +338,11 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
           Text('SECTION', style: AppTextStyles.labelLarge),
           const SizedBox(height: 10),
           _WrapSelector<String>(
-            items:    _sections,
+            items: _sections,
             selected: _section,
-            label:    (s) => 'Section $s',
-            onSelect: (s) => setState(() => _section = _section == s ? null : s),
+            label: (s) => 'Section $s',
+            onSelect: (s) =>
+                setState(() => _section = _section == s ? null : s),
           ),
           const SizedBox(height: 20),
 
@@ -362,9 +350,9 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
           Text('STATUS', style: AppTextStyles.labelLarge),
           const SizedBox(height: 10),
           _WrapSelector<StudentStatus>(
-            items:    StudentStatus.values,
+            items: StudentStatus.values,
             selected: _status,
-            label:    (s) => s.label,
+            label: (s) => s.label,
             onSelect: (s) => setState(() => _status = _status == s ? null : s),
           ),
           const SizedBox(height: 20),
@@ -375,17 +363,17 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
           Row(
             children: [
               _ToggleChip(
-                label:    'Has RFID',
+                label: 'Has RFID',
                 selected: _hasRfid == true,
-                color:    AppColors.primary,
+                color: AppColors.primary,
                 onTap: () =>
                     setState(() => _hasRfid = _hasRfid == true ? null : true),
               ),
               const SizedBox(width: 10),
               _ToggleChip(
-                label:    'No RFID',
+                label: 'No RFID',
                 selected: _hasRfid == false,
-                color:    AppColors.error,
+                color: AppColors.error,
                 onTap: () =>
                     setState(() => _hasRfid = _hasRfid == false ? null : false),
               ),
@@ -402,10 +390,10 @@ class _FilterBottomSheetState extends State<_FilterBottomSheet> {
 }
 
 class _WrapSelector<T> extends StatelessWidget {
-  final List<T>       items;
-  final T?            selected;
+  final List<T> items;
+  final T? selected;
   final String Function(T) label;
-  final void Function(T)   onSelect;
+  final void Function(T) onSelect;
 
   const _WrapSelector({
     required this.items,
@@ -417,14 +405,15 @@ class _WrapSelector<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Wrap(
-      spacing: 8, runSpacing: 8,
+      spacing: 8,
+      runSpacing: 8,
       children: items.map((item) {
         final isSelected = item == selected;
         return _ToggleChip(
-          label:    label(item),
+          label: label(item),
           selected: isSelected,
-          color:    AppColors.primary,
-          onTap:    () => onSelect(item),
+          color: AppColors.primary,
+          onTap: () => onSelect(item),
         );
       }).toList(),
     );
@@ -432,9 +421,9 @@ class _WrapSelector<T> extends StatelessWidget {
 }
 
 class _ToggleChip extends StatelessWidget {
-  final String       label;
-  final bool         selected;
-  final Color        color;
+  final String label;
+  final bool selected;
+  final Color color;
   final VoidCallback onTap;
 
   const _ToggleChip({
@@ -452,16 +441,14 @@ class _ToggleChip extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color:        selected ? color.withOpacity(0.15) : AppColors.bgCardLight,
+          color: selected ? color.withOpacity(0.15) : AppColors.bgCardLight,
           borderRadius: BorderRadius.circular(100),
-          border: Border.all(
-            color: selected ? color : AppColors.border,
-          ),
+          border: Border.all(color: selected ? color : AppColors.border),
         ),
         child: Text(
           label,
           style: AppTextStyles.labelLarge.copyWith(
-            color:      selected ? color : AppColors.textSecond,
+            color: selected ? color : AppColors.textSecond,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
           ),
         ),

@@ -14,7 +14,7 @@ import 'package:school_rfid_system/features/auth/domain/user_model.dart';
 
 class MainShell extends StatefulWidget {
   final UserRole role;
-  final Widget   child;
+  final Widget child;
   const MainShell({super.key, required this.role, required this.child});
 
   @override
@@ -54,12 +54,33 @@ class _MainShellState extends State<MainShell> {
           RouteNames.studentHome,
           RouteNames.studentAttendance,
           RouteNames.profile,
-          RouteNames.profile,
         ];
     }
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncIndexWithLocation();
+  }
+
+  @override
+  void didUpdateWidget(covariant MainShell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncIndexWithLocation();
+  }
+
+  void _syncIndexWithLocation() {
+    final location = GoRouterState.of(context).uri.path;
+    final index = _routes.indexWhere((route) => location.startsWith(route));
+    final nextIndex = index >= 0 ? index : 0;
+    if (_currentIndex != nextIndex) {
+      setState(() => _currentIndex = nextIndex);
+    }
+  }
+
   void _onNavTap(int index) {
+    if (index < 0 || index >= _routes.length) return;
     setState(() => _currentIndex = index);
     context.go(_routes[index]);
   }
@@ -69,42 +90,45 @@ class _MainShellState extends State<MainShell> {
     switch (widget.role) {
       case UserRole.admin:
         return const [
-          _NavItem(icon: Icons.dashboard_rounded,       label: 'Dashboard'),
-          _NavItem(icon: Icons.people_rounded,           label: 'Students'),
-          _NavItem(icon: Icons.wifi_tethering_rounded,   label: 'Live Feed'),
-          _NavItem(icon: Icons.bar_chart_rounded,        label: 'Reports'),
-          _NavItem(icon: Icons.settings_rounded,         label: 'Settings'),
+          _NavItem(icon: Icons.dashboard_rounded, label: 'Dashboard'),
+          _NavItem(icon: Icons.people_rounded, label: 'Students'),
+          _NavItem(icon: Icons.wifi_tethering_rounded, label: 'Live Feed'),
+          _NavItem(icon: Icons.bar_chart_rounded, label: 'Reports'),
+          _NavItem(icon: Icons.settings_rounded, label: 'Settings'),
         ];
       case UserRole.teacher:
         return const [
-          _NavItem(icon: Icons.dashboard_rounded,        label: 'Dashboard'),
-          _NavItem(icon: Icons.people_rounded,           label: 'Students'),
-          _NavItem(icon: Icons.edit_note_rounded,        label: 'Attendance'),
-          _NavItem(icon: Icons.person_rounded,           label: 'Profile'),
+          _NavItem(icon: Icons.dashboard_rounded, label: 'Dashboard'),
+          _NavItem(icon: Icons.people_rounded, label: 'Students'),
+          _NavItem(icon: Icons.edit_note_rounded, label: 'Attendance'),
+          _NavItem(icon: Icons.person_rounded, label: 'Profile'),
         ];
       case UserRole.parent:
         return const [
-          _NavItem(icon: Icons.home_rounded,             label: 'Home'),
-          _NavItem(icon: Icons.history_rounded,          label: 'History'),
-          _NavItem(icon: Icons.notifications_rounded,    label: 'Alerts'),
-          _NavItem(icon: Icons.person_rounded,           label: 'Profile'),
+          _NavItem(icon: Icons.home_rounded, label: 'Home'),
+          _NavItem(icon: Icons.history_rounded, label: 'History'),
+          _NavItem(icon: Icons.notifications_rounded, label: 'Alerts'),
+          _NavItem(icon: Icons.person_rounded, label: 'Profile'),
         ];
       case UserRole.student:
         return const [
-          _NavItem(icon: Icons.home_rounded,             label: 'Home'),
-          _NavItem(icon: Icons.calendar_today_rounded,   label: 'Attendance'),
-          _NavItem(icon: Icons.credit_card_rounded,      label: 'My Card'),
-          _NavItem(icon: Icons.person_rounded,           label: 'Profile'),
+          _NavItem(icon: Icons.home_rounded, label: 'Home'),
+          _NavItem(icon: Icons.calendar_today_rounded, label: 'Attendance'),
+          _NavItem(icon: Icons.person_rounded, label: 'Profile'),
         ];
     }
   }
 
   Color get _roleColor {
     switch (widget.role) {
-      case UserRole.admin:   return AppColors.primary;
-      case UserRole.teacher: return AppColors.teacherColor;
-      case UserRole.parent:  return AppColors.parentColor;
-      case UserRole.student: return AppColors.studentColor;
+      case UserRole.admin:
+        return AppColors.primary;
+      case UserRole.teacher:
+        return AppColors.teacherColor;
+      case UserRole.parent:
+        return AppColors.parentColor;
+      case UserRole.student:
+        return AppColors.studentColor;
     }
   }
 
@@ -112,12 +136,12 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bgDeep,
-      body:            widget.child,
+      body: widget.child,
       bottomNavigationBar: _AppBottomNav(
-        items:         _navItems,
-        currentIndex:  _currentIndex,
-        activeColor:   _roleColor,
-        onTap:         _onNavTap,
+        items: _navItems,
+        currentIndex: _currentIndex,
+        activeColor: _roleColor,
+        onTap: _onNavTap,
       ),
     );
   }
@@ -127,9 +151,9 @@ class _MainShellState extends State<MainShell> {
 //  Custom Bottom Navigation Bar
 // ─────────────────────────────────────────────────────────
 class _AppBottomNav extends StatelessWidget {
-  final List<_NavItem>  items;
-  final int             currentIndex;
-  final Color           activeColor;
+  final List<_NavItem> items;
+  final int currentIndex;
+  final Color activeColor;
   final ValueChanged<int> onTap;
 
   const _AppBottomNav({
@@ -143,13 +167,13 @@ class _AppBottomNav extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color:  AppColors.bgCard,
+        color: AppColors.bgCard,
         border: Border(top: BorderSide(color: AppColors.border)),
         boxShadow: [
           BoxShadow(
-            color:      Colors.black.withValues(alpha: 0.3),
+            color: Colors.black.withValues(alpha: 0.3),
             blurRadius: 20,
-            offset:     const Offset(0, -4),
+            offset: const Offset(0, -4),
           ),
         ],
       ),
@@ -165,7 +189,7 @@ class _AppBottomNav extends StatelessWidget {
                   behavior: HitTestBehavior.opaque,
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
-                    padding:  const EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
                     decoration: BoxDecoration(
                       color: isSelected
                           ? activeColor.withValues(alpha: 0.10)
@@ -177,14 +201,18 @@ class _AppBottomNav extends StatelessWidget {
                       children: [
                         Icon(
                           items[i].icon,
-                          size:  22,
+                          size: 22,
                           color: isSelected ? activeColor : AppColors.textHint,
                         ),
                         const SizedBox(height: 4),
                         Text(
                           items[i].label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.labelSmall.copyWith(
-                            color: isSelected ? activeColor : AppColors.textHint,
+                            color: isSelected
+                                ? activeColor
+                                : AppColors.textHint,
                             fontWeight: isSelected
                                 ? FontWeight.w700
                                 : FontWeight.w400,
@@ -205,6 +233,6 @@ class _AppBottomNav extends StatelessWidget {
 
 class _NavItem {
   final IconData icon;
-  final String   label;
+  final String label;
   const _NavItem({required this.icon, required this.label});
 }

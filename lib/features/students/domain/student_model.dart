@@ -181,47 +181,47 @@ class StudentModel {
   // ── Mock data ──────────────────────────────────────────
   static List<StudentModel> get mockList => [
     StudentModel(
-      id: 1, name: 'Aisha Khan',       rollNumber: '2024-081',
-      className: '8-B', section: 'B',  grade: 8,
-      gender: Gender.female,
+      id: 1, name: 'Arun',       rollNumber: '2024-081',
+      className: 'CSE I-B', section: 'B',  grade: 8,
+      gender: Gender.male,
       dateOfBirth: DateTime(2010, 4, 15),
-      address: 'House 12, Block C, Lahore',
+      address: 'House 12, Block C, B N Nagar',
       status: StudentStatus.active,
       rfidCard: RFIDCard(
         id: 1, uid: 'A3F9B244', isActive: true,
         assignedAt: DateTime(2024, 1, 10),
       ),
       guardian: const GuardianInfo(
-        name: 'Mr. Tariq Khan', relation: 'Father',
-        phone: '+92-300-1234567', email: 'tariq@email.com',
+        name: 'Mr. Som', relation: 'Father',
+        phone: '+91-300-1234567', email: 'som19@email.com',
       ),
       attendanceRate: 0.92,
       enrolledAt: DateTime(2020, 4, 1),
     ),
     StudentModel(
-      id: 2, name: 'Bilal Ahmed',      rollNumber: '2024-045',
-      className: '6-A', section: 'A',  grade: 6,
+      id: 2, name: 'Dev',      rollNumber: '2024-045',
+      className: 'CSE II-A', section: 'A',  grade: 6,
       gender: Gender.male,
       dateOfBirth: DateTime(2012, 8, 20),
-      address: 'House 45, DHA, Karachi',
+      address: 'House 45, DHA, Pratap Nagar',
       status: StudentStatus.active,
       rfidCard: RFIDCard(
         id: 2, uid: 'B4C1D355', isActive: true,
         assignedAt: DateTime(2024, 1, 10),
       ),
       guardian: const GuardianInfo(
-        name: 'Mrs. Sana Ahmed', relation: 'Mother',
+        name: 'Mrs. Ayesha', relation: 'Mother',
         phone: '+92-321-9876543',
       ),
       attendanceRate: 0.85,
       enrolledAt: DateTime(2022, 4, 1),
     ),
     StudentModel(
-      id: 3, name: 'Sara Malik',       rollNumber: '2024-112',
-      className: '10-A', section: 'A', grade: 10,
+      id: 3, name: 'Arun',       rollNumber: '2024-112',
+      className: 'CSE II-A', section: 'A', grade: 10,
       gender: Gender.female,
       dateOfBirth: DateTime(2008, 1, 5),
-      address: 'Flat 7, F-7, Islamabad',
+      address: 'Flat 7, F-7, Sector 12, Thokar',
       status: StudentStatus.active,
       rfidCard: null,   // no card assigned
       guardian: const GuardianInfo(
@@ -232,18 +232,18 @@ class StudentModel {
       enrolledAt: DateTime(2018, 4, 1),
     ),
     StudentModel(
-      id: 4, name: 'Hassan Raza',      rollNumber: '2024-067',
-      className: '7-C', section: 'C',  grade: 7,
+      id: 4, name: 'Karan',      rollNumber: '2024-067',
+      className: 'CSE III-C', section: 'C',  grade: 7,
       gender: Gender.male,
       dateOfBirth: DateTime(2011, 11, 30),
-      address: 'House 90, Gulberg, Lahore',
+      address: 'House 90, Sector-5, Delhi Colony',
       status: StudentStatus.inactive,
       rfidCard: RFIDCard(
         id: 4, uid: 'C5D2E466', isActive: false,
         assignedAt: DateTime(2024, 1, 10),
       ),
       guardian: const GuardianInfo(
-        name: 'Mr. Imran Raza', relation: 'Father',
+        name: 'Mr. Narendra', relation: 'Father',
         phone: '+92-312-4445566',
       ),
       attendanceRate: 0.60,
@@ -251,10 +251,10 @@ class StudentModel {
     ),
     StudentModel(
       id: 5, name: 'Zara Hussain',     rollNumber: '2024-033',
-      className: '5-B', section: 'B',  grade: 5,
+      className: 'CSE III-B', section: 'B',  grade: 5,
       gender: Gender.female,
       dateOfBirth: DateTime(2013, 6, 22),
-      address: 'House 3, Bahria Town, Rawalpindi',
+      address: 'House 3, Debari Town, Debari',
       status: StudentStatus.active,
       rfidCard: RFIDCard(
         id: 5, uid: 'D6E3F577', isActive: true,

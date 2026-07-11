@@ -37,10 +37,14 @@ class _StudentProfileScreenState extends State<StudentProfileScreen>
 
   Color get _statusColor {
     switch (widget.student.status) {
-      case StudentStatus.active:      return AppColors.success;
-      case StudentStatus.inactive:    return AppColors.error;
-      case StudentStatus.graduated:   return AppColors.info;
-      case StudentStatus.transferred: return AppColors.warning;
+      case StudentStatus.active:
+        return AppColors.success;
+      case StudentStatus.inactive:
+        return AppColors.error;
+      case StudentStatus.graduated:
+        return AppColors.info;
+      case StudentStatus.transferred:
+        return AppColors.warning;
     }
   }
 
@@ -51,7 +55,7 @@ class _StudentProfileScreenState extends State<StudentProfileScreen>
       body: NestedScrollView(
         headerSliverBuilder: (_, __) => [
           _ProfileSliverHeader(
-            student:     widget.student,
+            student: widget.student,
             statusColor: _statusColor,
             onEdit: () => Navigator.push(
               context,
@@ -70,12 +74,12 @@ class _StudentProfileScreenState extends State<StudentProfileScreen>
             Container(
               color: AppColors.bgDeep,
               child: TabBar(
-                controller:       _tabCtrl,
-                labelColor:       AppColors.primary,
+                controller: _tabCtrl,
+                labelColor: AppColors.primary,
                 unselectedLabelColor: AppColors.textHint,
-                indicatorColor:   AppColors.primary,
-                indicatorWeight:  2.5,
-                labelStyle:       AppTextStyles.labelLarge.copyWith(
+                indicatorColor: AppColors.primary,
+                indicatorWeight: 2.5,
+                labelStyle: AppTextStyles.labelLarge.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
                 unselectedLabelStyle: AppTextStyles.labelLarge,
@@ -110,7 +114,7 @@ class _StudentProfileScreenState extends State<StudentProfileScreen>
 // ─────────────────────────────────────────────────────────
 class _ProfileSliverHeader extends StatelessWidget {
   final StudentModel student;
-  final Color        statusColor;
+  final Color statusColor;
   final VoidCallback onEdit;
 
   const _ProfileSliverHeader({
@@ -122,34 +126,27 @@ class _ProfileSliverHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverAppBar(
-      expandedHeight:  200,
-      pinned:          true,
+      expandedHeight: 200,
+      pinned: true,
       backgroundColor: AppColors.bgDeep,
-      elevation:       0,
-      leading: IconButton(
-        icon: Container(
-          width:  36, height: 36,
-          decoration: BoxDecoration(
-            color:        AppColors.bgCard,
-            borderRadius: BorderRadius.circular(10),
-            border:       Border.all(color: AppColors.border),
-          ),
-          child: const Icon(Icons.arrow_back_ios_new_rounded,
-            size: 15, color: AppColors.textSecond),
-        ),
-        onPressed: () => Navigator.pop(context),
-      ),
+      elevation: 0,
+      leading: const BackIconButton(),
+      leadingWidth: 64,
       actions: [
         IconButton(
           icon: Container(
-            width:  36, height: 36,
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
-              color:        AppColors.bgCard,
+              color: AppColors.bgCard,
               borderRadius: BorderRadius.circular(10),
-              border:       Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.border),
             ),
-            child: const Icon(Icons.edit_rounded,
-              size: 16, color: AppColors.textSecond),
+            child: const Icon(
+              Icons.edit_rounded,
+              size: 16,
+              color: AppColors.textSecond,
+            ),
           ),
           onPressed: onEdit,
         ),
@@ -170,10 +167,12 @@ class _ProfileSliverHeader extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(student.name,
+                          Text(
+                            student.name,
                             style: AppTextStyles.headlineMedium.copyWith(
                               fontWeight: FontWeight.w800,
-                            )),
+                            ),
+                          ),
                           const SizedBox(height: 4),
                           Text(
                             '${student.rollNumber} · Class ${student.className}',
@@ -205,22 +204,23 @@ class _ProfileSliverHeader extends StatelessWidget {
                     _QuickStat(
                       label: 'Grade',
                       value: '${student.grade}',
-                      icon:  Icons.school_rounded,
+                      icon: Icons.school_rounded,
                     ),
                     _QuickStat(
                       label: 'Age',
                       value: '${student.age} yrs',
-                      icon:  Icons.cake_rounded,
+                      icon: Icons.cake_rounded,
                     ),
                     _QuickStat(
                       label: 'Attendance',
-                      value: '${(student.attendanceRate * 100).toStringAsFixed(0)}%',
-                      icon:  Icons.bar_chart_rounded,
+                      value:
+                          '${(student.attendanceRate * 100).toStringAsFixed(0)}%',
+                      icon: Icons.bar_chart_rounded,
                     ),
                     _QuickStat(
                       label: 'RFID',
                       value: student.rfidCard != null ? 'Assigned' : 'None',
-                      icon:  Icons.credit_card_rounded,
+                      icon: Icons.credit_card_rounded,
                     ),
                   ],
                 ),
@@ -234,30 +234,36 @@ class _ProfileSliverHeader extends StatelessWidget {
 }
 
 class _QuickStat extends StatelessWidget {
-  final String   label, value;
+  final String label, value;
   final IconData icon;
-  const _QuickStat({required this.label, required this.value, required this.icon});
+  const _QuickStat({
+    required this.label,
+    required this.value,
+    required this.icon,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
-        padding:    const EdgeInsets.symmetric(vertical: 10),
-        margin:     const EdgeInsets.only(right: 8),
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        margin: const EdgeInsets.only(right: 8),
         decoration: BoxDecoration(
-          color:        AppColors.bgCard,
+          color: AppColors.bgCard,
           borderRadius: BorderRadius.circular(12),
-          border:       Border.all(color: AppColors.border),
+          border: Border.all(color: AppColors.border),
         ),
         child: Column(
           children: [
             Icon(icon, size: 16, color: AppColors.primary),
             const SizedBox(height: 4),
-            Text(value,
+            Text(
+              value,
               style: AppTextStyles.labelLarge.copyWith(
-                color:      AppColors.textPrimary,
+                color: AppColors.textPrimary,
                 fontWeight: FontWeight.w700,
-              )),
+              ),
+            ),
             Text(label, style: AppTextStyles.labelSmall),
           ],
         ),
@@ -279,44 +285,65 @@ class _OverviewTab extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       children: [
         // Personal info
-        _SectionCard(
+        AppSectionCard(
           title: 'Personal Information',
-          icon:  Icons.person_rounded,
+          icon: Icons.person_rounded,
           children: [
-            _InfoRow(label: 'Full Name',       value: student.name),
-            _InfoRow(label: 'Date of Birth',   value: _formatDate(student.dateOfBirth)),
-            _InfoRow(label: 'Age',             value: '${student.age} years'),
-            _InfoRow(label: 'Gender',          value: student.gender.name.toUpperCase()),
-            _InfoRow(label: 'Address',         value: student.address),
-            _InfoRow(label: 'Enrolled',        value: _formatDate(student.enrolledAt)),
+            AppLabeledValueRow(label: 'Full Name', value: student.name),
+            AppLabeledValueRow(
+              label: 'Date of Birth',
+              value: _formatDate(student.dateOfBirth),
+            ),
+            AppLabeledValueRow(label: 'Age', value: '${student.age} years'),
+            AppLabeledValueRow(
+              label: 'Gender',
+              value: student.gender.name.toUpperCase(),
+            ),
+            AppLabeledValueRow(label: 'Address', value: student.address),
+            AppLabeledValueRow(
+              label: 'Enrolled',
+              value: _formatDate(student.enrolledAt),
+            ),
           ],
         ),
         const SizedBox(height: 14),
 
         // Academic info
-        _SectionCard(
+        AppSectionCard(
           title: 'Academic Information',
-          icon:  Icons.school_rounded,
+          icon: Icons.school_rounded,
           children: [
-            _InfoRow(label: 'Roll Number', value: student.rollNumber),
-            _InfoRow(label: 'Class',       value: 'Class ${student.className}'),
-            _InfoRow(label: 'Grade',       value: 'Grade ${student.grade}'),
-            _InfoRow(label: 'Section',     value: 'Section ${student.section}'),
-            _InfoRow(label: 'Status',      value: student.status.label),
+            AppLabeledValueRow(label: 'Roll Number', value: student.rollNumber),
+            AppLabeledValueRow(
+              label: 'Class',
+              value: 'Class ${student.className}',
+            ),
+            AppLabeledValueRow(label: 'Grade', value: 'Grade ${student.grade}'),
+            AppLabeledValueRow(
+              label: 'Section',
+              value: 'Section ${student.section}',
+            ),
+            AppLabeledValueRow(label: 'Status', value: student.status.label),
           ],
         ),
         const SizedBox(height: 14),
 
         // Guardian info
-        _SectionCard(
+        AppSectionCard(
           title: 'Guardian Information',
-          icon:  Icons.family_restroom_rounded,
+          icon: Icons.family_restroom_rounded,
           children: [
-            _InfoRow(label: 'Name',      value: student.guardian.name),
-            _InfoRow(label: 'Relation',  value: student.guardian.relation),
-            _InfoRow(label: 'Phone',     value: student.guardian.phone),
+            AppLabeledValueRow(label: 'Name', value: student.guardian.name),
+            AppLabeledValueRow(
+              label: 'Relation',
+              value: student.guardian.relation,
+            ),
+            AppLabeledValueRow(label: 'Phone', value: student.guardian.phone),
             if (student.guardian.email != null)
-              _InfoRow(label: 'Email', value: student.guardian.email!),
+              AppLabeledValueRow(
+                label: 'Email',
+                value: student.guardian.email!,
+              ),
           ],
         ),
       ],
@@ -325,90 +352,20 @@ class _OverviewTab extends StatelessWidget {
 
   String _formatDate(DateTime dt) {
     const months = [
-      'Jan','Feb','Mar','Apr','May','Jun',
-      'Jul','Aug','Sep','Oct','Nov','Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${dt.day} ${months[dt.month - 1]} ${dt.year}';
-  }
-}
-
-class _SectionCard extends StatelessWidget {
-  final String        title;
-  final IconData      icon;
-  final List<Widget>  children;
-
-  const _SectionCard({
-    required this.title,
-    required this.icon,
-    required this.children,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color:        AppColors.bgCard,
-        borderRadius: BorderRadius.circular(16),
-        border:       Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-            child: Row(
-              children: [
-                Container(
-                  width:  32, height: 32,
-                  decoration: BoxDecoration(
-                    color:        AppColors.primary.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                  child: Icon(icon, size: 17, color: AppColors.primary),
-                ),
-                const SizedBox(width: 10),
-                Text(title,
-                  style: AppTextStyles.titleMedium.copyWith(
-                    fontWeight: FontWeight.w700,
-                  )),
-              ],
-            ),
-          ),
-          const Divider(height: 1),
-          ...children,
-        ],
-      ),
-    );
-  }
-}
-
-class _InfoRow extends StatelessWidget {
-  final String label, value;
-  const _InfoRow({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 110,
-            child: Text(label, style: AppTextStyles.bodyMedium),
-          ),
-          Expanded(
-            child: Text(
-              value,
-              style: AppTextStyles.bodyMedium.copyWith(
-                color:      AppColors.textPrimary,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 
@@ -420,12 +377,42 @@ class _AttendanceTab extends StatelessWidget {
   const _AttendanceTab({required this.student});
 
   static final _mockLogs = [
-    _AttLog(date: 'Mon, Jun 09', entry: '7:52 AM', exit: '3:28 PM', status: AttendanceStatus.present),
-    _AttLog(date: 'Fri, Jun 06', entry: '8:10 AM', exit: '3:30 PM', status: AttendanceStatus.late),
-    _AttLog(date: 'Thu, Jun 05', entry: '7:48 AM', exit: '3:25 PM', status: AttendanceStatus.present),
-    _AttLog(date: 'Wed, Jun 04', entry: '—',       exit: '—',       status: AttendanceStatus.absent),
-    _AttLog(date: 'Tue, Jun 03', entry: '7:55 AM', exit: '3:30 PM', status: AttendanceStatus.present),
-    _AttLog(date: 'Mon, Jun 02', entry: '7:50 AM', exit: '3:32 PM', status: AttendanceStatus.present),
+    _AttLog(
+      date: 'Mon, Jun 09',
+      entry: '7:52 AM',
+      exit: '3:28 PM',
+      status: AttendanceStatus.present,
+    ),
+    _AttLog(
+      date: 'Fri, Jun 06',
+      entry: '8:10 AM',
+      exit: '3:30 PM',
+      status: AttendanceStatus.late,
+    ),
+    _AttLog(
+      date: 'Thu, Jun 05',
+      entry: '7:48 AM',
+      exit: '3:25 PM',
+      status: AttendanceStatus.present,
+    ),
+    _AttLog(
+      date: 'Wed, Jun 04',
+      entry: '—',
+      exit: '—',
+      status: AttendanceStatus.absent,
+    ),
+    _AttLog(
+      date: 'Tue, Jun 03',
+      entry: '7:55 AM',
+      exit: '3:30 PM',
+      status: AttendanceStatus.present,
+    ),
+    _AttLog(
+      date: 'Mon, Jun 02',
+      entry: '7:50 AM',
+      exit: '3:32 PM',
+      status: AttendanceStatus.present,
+    ),
   ];
 
   @override
@@ -434,30 +421,45 @@ class _AttendanceTab extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       children: [
         // Summary row
-        Row(
+        ResponsiveWrapGrid(
+          minItemWidth: 74,
           children: [
-            _AttendanceSummaryBadge(
+            MetricStatCard(
               value: '${(student.attendanceRate * 100).toStringAsFixed(0)}%',
               label: 'Overall',
               color: student.attendanceRate >= 0.85
                   ? AppColors.success
                   : AppColors.warning,
+              valueFontSize: 20,
             ),
-            const SizedBox(width: 10),
-            _AttendanceSummaryBadge(
-              value: '18', label: 'Present', color: AppColors.success),
-            const SizedBox(width: 10),
-            _AttendanceSummaryBadge(
-              value: '2',  label: 'Absent',  color: AppColors.error),
-            const SizedBox(width: 10),
-            _AttendanceSummaryBadge(
-              value: '1',  label: 'Late',    color: AppColors.warning),
+            const MetricStatCard(
+              value: '18',
+              label: 'Present',
+              color: AppColors.success,
+              valueFontSize: 20,
+            ),
+            const MetricStatCard(
+              value: '2',
+              label: 'Absent',
+              color: AppColors.error,
+              valueFontSize: 20,
+            ),
+            const MetricStatCard(
+              value: '1',
+              label: 'Late',
+              color: AppColors.warning,
+              valueFontSize: 20,
+            ),
           ],
         ),
         const SizedBox(height: 20),
 
-        Text('Recent Logs',
-          style: AppTextStyles.titleMedium.copyWith(fontWeight: FontWeight.w700)),
+        Text(
+          'Recent Logs',
+          style: AppTextStyles.titleMedium.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         const SizedBox(height: 12),
 
         ..._mockLogs.map((log) => _AttendanceLogTile(log: log)),
@@ -477,77 +479,53 @@ class _AttLog {
   });
 }
 
-class _AttendanceSummaryBadge extends StatelessWidget {
-  final String value, label;
-  final Color  color;
-  const _AttendanceSummaryBadge({
-    required this.value, required this.label, required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        padding:    const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          color:        color.withOpacity(0.10),
-          borderRadius: BorderRadius.circular(12),
-          border:       Border.all(color: color.withOpacity(0.25)),
-        ),
-        child: Column(
-          children: [
-            Text(value,
-              style: AppTextStyles.headlineMedium.copyWith(
-                color: color, fontSize: 20,
-              )),
-            const SizedBox(height: 3),
-            Text(label,
-              style: AppTextStyles.labelSmall.copyWith(color: color)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _AttendanceLogTile extends StatelessWidget {
   final _AttLog log;
   const _AttendanceLogTile({required this.log});
 
   Color get _color {
     switch (log.status) {
-      case AttendanceStatus.present: return AppColors.success;
-      case AttendanceStatus.absent:  return AppColors.error;
-      case AttendanceStatus.late:    return AppColors.warning;
-      case AttendanceStatus.holiday: return AppColors.info;
+      case AttendanceStatus.present:
+        return AppColors.success;
+      case AttendanceStatus.absent:
+        return AppColors.error;
+      case AttendanceStatus.late:
+        return AppColors.warning;
+      case AttendanceStatus.holiday:
+        return AppColors.info;
     }
   }
 
   String get _statusLabel {
     switch (log.status) {
-      case AttendanceStatus.present: return 'Present';
-      case AttendanceStatus.absent:  return 'Absent';
-      case AttendanceStatus.late:    return 'Late';
-      case AttendanceStatus.holiday: return 'Holiday';
+      case AttendanceStatus.present:
+        return 'Present';
+      case AttendanceStatus.absent:
+        return 'Absent';
+      case AttendanceStatus.late:
+        return 'Late';
+      case AttendanceStatus.holiday:
+        return 'Holiday';
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin:  const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color:        AppColors.bgCard,
+        color: AppColors.bgCard,
         borderRadius: BorderRadius.circular(14),
-        border:       Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         children: [
           Container(
-            width:  8, height: 44,
+            width: 8,
+            height: 44,
             decoration: BoxDecoration(
-              color:        _color,
+              color: _color,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -556,20 +534,36 @@ class _AttendanceLogTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(log.date,
+                Text(
+                  log.date,
                   style: AppTextStyles.titleMedium.copyWith(
                     fontWeight: FontWeight.w700,
-                  )),
+                  ),
+                ),
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    Icon(Icons.login_rounded,  size: 13, color: AppColors.textHint),
+                    Icon(
+                      Icons.login_rounded,
+                      size: 13,
+                      color: AppColors.textHint,
+                    ),
                     const SizedBox(width: 4),
-                    Text(log.entry, style: AppTextStyles.bodyMedium.copyWith(fontSize: 12)),
+                    Text(
+                      log.entry,
+                      style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
+                    ),
                     const SizedBox(width: 12),
-                    Icon(Icons.logout_rounded, size: 13, color: AppColors.textHint),
+                    Icon(
+                      Icons.logout_rounded,
+                      size: 13,
+                      color: AppColors.textHint,
+                    ),
                     const SizedBox(width: 4),
-                    Text(log.exit,  style: AppTextStyles.bodyMedium.copyWith(fontSize: 12)),
+                    Text(
+                      log.exit,
+                      style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
+                    ),
                   ],
                 ),
               ],
@@ -602,15 +596,24 @@ class _RFIDTab extends StatelessWidget {
           const SizedBox(height: 20),
 
           // Card details
-          _SectionCard(
+          AppSectionCard(
             title: 'Card Details',
-            icon:  Icons.credit_card_rounded,
+            icon: Icons.credit_card_rounded,
             children: [
-              _InfoRow(label: 'Card UID',    value: card.formattedUid),
-              _InfoRow(label: 'Status',      value: card.isActive ? 'Active' : 'Inactive'),
-              _InfoRow(label: 'Assigned On', value: _fmt(card.assignedAt)),
+              AppLabeledValueRow(label: 'Card UID', value: card.formattedUid),
+              AppLabeledValueRow(
+                label: 'Status',
+                value: card.isActive ? 'Active' : 'Inactive',
+              ),
+              AppLabeledValueRow(
+                label: 'Assigned On',
+                value: _fmt(card.assignedAt),
+              ),
               if (card.expiresAt != null)
-                _InfoRow(label: 'Expires',   value: _fmt(card.expiresAt!)),
+                AppLabeledValueRow(
+                  label: 'Expires',
+                  value: _fmt(card.expiresAt!),
+                ),
             ],
           ),
           const SizedBox(height: 24),
@@ -618,14 +621,14 @@ class _RFIDTab extends StatelessWidget {
           // Actions
           Container(
             decoration: BoxDecoration(
-              color:        AppColors.bgCard,
+              color: AppColors.bgCard,
               borderRadius: BorderRadius.circular(16),
-              border:       Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.border),
             ),
             child: Column(
               children: [
                 _ActionTile(
-                  icon:  Icons.swap_horiz_rounded,
+                  icon: Icons.swap_horiz_rounded,
                   label: 'Replace Card',
                   color: AppColors.warning,
                   onTap: () => Navigator.push(
@@ -640,39 +643,20 @@ class _RFIDTab extends StatelessWidget {
                 ),
                 const Divider(height: 1),
                 _ActionTile(
-                  icon:  Icons.block_rounded,
+                  icon: Icons.block_rounded,
                   label: 'Unassign Card',
                   color: AppColors.error,
                   onTap: () {
                     showDialog(
                       context: context,
-                      builder: (_) => AlertDialog(
-                        backgroundColor: AppColors.bgCard,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(18)),
-                        title: Text('Unassign Card',
-                          style: AppTextStyles.titleLarge),
-                        content: Text(
-                          'Remove the RFID card from ${student.name}? '
-                          'They will not be able to scan until a new card is assigned.',
-                          style: AppTextStyles.bodyMedium,
+                      builder: (_) => AppConfirmDialog(
+                        title: 'Unassign Card',
+                        message:
+                            'Remove the RFID card from ${student.name}? They will not be able to scan until a new card is assigned.',
+                        confirmLabel: 'Unassign',
+                        onConfirm: () => context.read<StudentBloc>().add(
+                          UnassignRFIDCard(student.id),
                         ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(context),
-                            child: const Text('Cancel'),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                              context.read<StudentBloc>().add(
-                                UnassignRFIDCard(student.id),
-                              );
-                            },
-                            child: Text('Unassign',
-                              style: TextStyle(color: AppColors.error)),
-                          ),
-                        ],
                       ),
                     );
                   },
@@ -700,8 +684,20 @@ class _RFIDTab extends StatelessWidget {
   }
 
   String _fmt(DateTime dt) {
-    const m = ['Jan','Feb','Mar','Apr','May','Jun',
-                'Jul','Aug','Sep','Oct','Nov','Dec'];
+    const m = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
     return '${dt.day} ${m[dt.month - 1]} ${dt.year}';
   }
 }
@@ -716,12 +712,9 @@ class _RFIDCardDisplay extends StatelessWidget {
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            AppColors.primary.withOpacity(0.25),
-            AppColors.bgCard,
-          ],
+          colors: [AppColors.primary.withOpacity(0.25), AppColors.bgCard],
           begin: Alignment.topLeft,
-          end:   Alignment.bottomRight,
+          end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.primary.withOpacity(0.35)),
@@ -731,8 +724,11 @@ class _RFIDCardDisplay extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.credit_card_rounded,
-                color: AppColors.primary, size: 28),
+              const Icon(
+                Icons.credit_card_rounded,
+                color: AppColors.primary,
+                size: 28,
+              ),
               const Spacer(),
               StatusChip(
                 label: card.isActive ? 'Active' : 'Inactive',
@@ -741,16 +737,20 @@ class _RFIDCardDisplay extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 20),
-          Text('RFID Card',
-            style: AppTextStyles.bodyMedium.copyWith(fontSize: 11,
-              letterSpacing: 0.1)),
+          Text(
+            'RFID Card',
+            style: AppTextStyles.bodyMedium.copyWith(
+              fontSize: 11,
+              letterSpacing: 0.1,
+            ),
+          ),
           const SizedBox(height: 6),
           Text(
             card.formattedUid,
             style: AppTextStyles.headlineMedium.copyWith(
-              fontFamily:    'monospace',
+              fontFamily: 'monospace',
               letterSpacing: 3,
-              color:         AppColors.primary,
+              color: AppColors.primary,
             ),
           ),
         ],
@@ -760,9 +760,9 @@ class _RFIDCardDisplay extends StatelessWidget {
 }
 
 class _ActionTile extends StatelessWidget {
-  final IconData     icon;
-  final String       label;
-  final Color        color;
+  final IconData icon;
+  final String label;
+  final Color color;
   final VoidCallback onTap;
 
   const _ActionTile({
@@ -781,18 +781,25 @@ class _ActionTile extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width:  36, height: 36,
+              width: 36,
+              height: 36,
               decoration: BoxDecoration(
-                color:        color.withOpacity(0.12),
+                color: color.withOpacity(0.12),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(icon, size: 18, color: color),
             ),
             const SizedBox(width: 14),
-            Text(label,
-              style: AppTextStyles.titleMedium.copyWith(color: color)),
+            Text(
+              label,
+              style: AppTextStyles.titleMedium.copyWith(color: color),
+            ),
             const Spacer(),
-            Icon(Icons.chevron_right_rounded, size: 18, color: AppColors.textHint),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 18,
+              color: AppColors.textHint,
+            ),
           ],
         ),
       ),
@@ -812,32 +819,35 @@ class _NoCardView extends StatelessWidget {
         const SizedBox(height: 40),
         Center(
           child: Container(
-            width:  90, height: 90,
+            width: 90,
+            height: 90,
             decoration: BoxDecoration(
-              color:        AppColors.bgCard,
+              color: AppColors.bgCard,
               borderRadius: BorderRadius.circular(24),
-              border:       Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.border),
             ),
-            child: const Icon(Icons.credit_card_off_rounded,
-              size: 40, color: AppColors.textHint),
+            child: const Icon(
+              Icons.credit_card_off_rounded,
+              size: 40,
+              color: AppColors.textHint,
+            ),
           ),
         ),
         const SizedBox(height: 20),
-        Text('No RFID Card Assigned',
-          style: AppTextStyles.headlineMedium),
+        Text('No RFID Card Assigned', style: AppTextStyles.headlineMedium),
         const SizedBox(height: 8),
         Text(
           '${student.name} doesn\'t have an RFID card yet.\n'
           'Assign a card to enable attendance tracking.',
-          style:     AppTextStyles.bodyMedium,
+          style: AppTextStyles.bodyMedium,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 32),
         SizedBox(
           width: 200,
           child: PrimaryButton(
-            label:     'Assign RFID Card',
-            icon:      Icons.add_card_rounded,
+            label: 'Assign RFID Card',
+            icon: Icons.add_card_rounded,
             onPressed: onAssign,
           ),
         ),

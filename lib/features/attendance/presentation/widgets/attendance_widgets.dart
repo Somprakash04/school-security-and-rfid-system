@@ -21,17 +21,19 @@ class WSConnectionBadge extends StatefulWidget {
 class _WSConnectionBadgeState extends State<WSConnectionBadge>
     with SingleTickerProviderStateMixin {
   late AnimationController _ctrl;
-  late Animation<double>   _blink;
+  late Animation<double> _blink;
 
   @override
   void initState() {
     super.initState();
-    _ctrl  = AnimationController(
-      vsync:    this,
+    _ctrl = AnimationController(
+      vsync: this,
       duration: const Duration(milliseconds: 900),
     )..repeat(reverse: true);
-    _blink = Tween<double>(begin: 0.3, end: 1.0)
-        .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
+    _blink = Tween<double>(
+      begin: 0.3,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
   }
 
   @override
@@ -42,19 +44,27 @@ class _WSConnectionBadgeState extends State<WSConnectionBadge>
 
   Color get _color {
     switch (widget.status) {
-      case WSStatus.connected:    return AppColors.success;
-      case WSStatus.connecting:   return AppColors.warning;
-      case WSStatus.disconnected: return AppColors.error;
-      case WSStatus.error:        return AppColors.error;
+      case WSStatus.connected:
+        return AppColors.success;
+      case WSStatus.connecting:
+        return AppColors.warning;
+      case WSStatus.disconnected:
+        return AppColors.error;
+      case WSStatus.error:
+        return AppColors.error;
     }
   }
 
   String get _label {
     switch (widget.status) {
-      case WSStatus.connected:    return 'Live';
-      case WSStatus.connecting:   return 'Connecting…';
-      case WSStatus.disconnected: return 'Offline';
-      case WSStatus.error:        return 'Error';
+      case WSStatus.connected:
+        return 'Live';
+      case WSStatus.connecting:
+        return 'Connecting…';
+      case WSStatus.disconnected:
+        return 'Offline';
+      case WSStatus.error:
+        return 'Error';
     }
   }
 
@@ -64,9 +74,9 @@ class _WSConnectionBadgeState extends State<WSConnectionBadge>
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color:        _color.withValues(alpha: 0.12),
+        color: _color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(100),
-        border:       Border.all(color: _color.withValues(alpha: 0.35)),
+        border: Border.all(color: _color.withValues(alpha: 0.35)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -76,16 +86,23 @@ class _WSConnectionBadgeState extends State<WSConnectionBadge>
             builder: (_, _) => Opacity(
               opacity: isLive ? _blink.value : 1.0,
               child: Container(
-                width:  7, height: 7,
-                decoration: BoxDecoration(color: _color, shape: BoxShape.circle),
+                width: 7,
+                height: 7,
+                decoration: BoxDecoration(
+                  color: _color,
+                  shape: BoxShape.circle,
+                ),
               ),
             ),
           ),
           const SizedBox(width: 6),
-          Text(_label,
+          Text(
+            _label,
             style: AppTextStyles.labelSmall.copyWith(
-              color: _color, fontWeight: FontWeight.w700,
-            )),
+              color: _color,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ],
       ),
     );
@@ -106,21 +123,21 @@ class LiveStatStrip extends StatelessWidget {
         _StatPill(
           label: 'Entries',
           value: stats.entriesCount,
-          icon:  Icons.login_rounded,
+          icon: Icons.login_rounded,
           color: AppColors.success,
         ),
         const SizedBox(width: 10),
         _StatPill(
           label: 'Exits',
           value: stats.exitsCount,
-          icon:  Icons.logout_rounded,
+          icon: Icons.logout_rounded,
           color: AppColors.warning,
         ),
         const SizedBox(width: 10),
         _StatPill(
           label: 'Unknown',
           value: stats.unknownCount,
-          icon:  Icons.warning_amber_rounded,
+          icon: Icons.warning_amber_rounded,
           color: AppColors.error,
         ),
         const SizedBox(width: 10),
@@ -128,9 +145,9 @@ class LiveStatStrip extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
             decoration: BoxDecoration(
-              color:        AppColors.bgCard,
+              color: AppColors.bgCard,
               borderRadius: BorderRadius.circular(12),
-              border:       Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,7 +156,7 @@ class LiveStatStrip extends StatelessWidget {
                   '${stats.entriesCount}/${stats.totalExpected}',
                   style: AppTextStyles.titleMedium.copyWith(
                     fontWeight: FontWeight.w800,
-                    color:      AppColors.primary,
+                    color: AppColors.primary,
                   ),
                 ),
                 Text('Present', style: AppTextStyles.labelSmall),
@@ -153,10 +170,10 @@ class LiveStatStrip extends StatelessWidget {
 }
 
 class _StatPill extends StatelessWidget {
-  final String   label;
-  final int      value;
+  final String label;
+  final int value;
   final IconData icon;
-  final Color    color;
+  final Color color;
 
   const _StatPill({
     required this.label,
@@ -170,20 +187,22 @@ class _StatPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color:        color.withValues(alpha: 0.10),
+        color: color.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(12),
-        border:       Border.all(color: color.withValues(alpha: 0.25)),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
       ),
       child: Column(
         children: [
           Icon(icon, size: 16, color: color),
           const SizedBox(height: 4),
-          Text('$value',
+          Text(
+            '$value',
             style: AppTextStyles.titleMedium.copyWith(
-              fontWeight: FontWeight.w800, color: color,
-            )),
-          Text(label,
-            style: AppTextStyles.labelSmall.copyWith(color: color)),
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+          ),
+          Text(label, style: AppTextStyles.labelSmall.copyWith(color: color)),
         ],
       ),
     );
@@ -194,14 +213,14 @@ class _StatPill extends StatelessWidget {
 //  Live scan event tile  (animated on arrival)
 // ─────────────────────────────────────────────────────────
 class LiveScanTile extends StatefulWidget {
-  final ScanEvent    scan;
-  final bool         isNew;     // triggers slide-in animation
+  final ScanEvent scan;
+  final bool isNew; // triggers slide-in animation
   final VoidCallback? onTap;
 
   const LiveScanTile({
     super.key,
     required this.scan,
-    this.isNew  = false,
+    this.isNew = false,
     this.onTap,
   });
 
@@ -212,23 +231,25 @@ class LiveScanTile extends StatefulWidget {
 class _LiveScanTileState extends State<LiveScanTile>
     with SingleTickerProviderStateMixin {
   late AnimationController _ctrl;
-  late Animation<Offset>   _slideAnim;
-  late Animation<double>   _fadeAnim;
+  late Animation<Offset> _slideAnim;
+  late Animation<double> _fadeAnim;
 
   @override
   void initState() {
     super.initState();
     _ctrl = AnimationController(
-      vsync:    this,
+      vsync: this,
       duration: const Duration(milliseconds: 400),
     );
     _slideAnim = Tween<Offset>(
       begin: const Offset(0, -0.3),
-      end:   Offset.zero,
+      end: Offset.zero,
     ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
 
-    _fadeAnim = Tween<double>(begin: 0, end: 1)
-        .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeIn));
+    _fadeAnim = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeIn));
 
     if (widget.isNew) {
       _ctrl.forward();
@@ -245,7 +266,7 @@ class _LiveScanTileState extends State<LiveScanTile>
 
   @override
   Widget build(BuildContext context) {
-    final scan  = widget.scan;
+    final scan = widget.scan;
     final color = scan.scanType.color;
 
     return FadeTransition(
@@ -255,7 +276,7 @@ class _LiveScanTileState extends State<LiveScanTile>
         child: GestureDetector(
           onTap: widget.onTap,
           child: Container(
-            margin:  const EdgeInsets.only(bottom: 8),
+            margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(13),
             decoration: BoxDecoration(
               color: scan.isUnknown
@@ -272,11 +293,12 @@ class _LiveScanTileState extends State<LiveScanTile>
               children: [
                 // ── Avatar / Icon ──────────────────────
                 Container(
-                  width:  46, height: 46,
+                  width: 46,
+                  height: 46,
                   decoration: BoxDecoration(
-                    color:        color.withValues(alpha: 0.12),
+                    color: color.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
-                    border:       Border.all(color: color.withValues(alpha: 0.25)),
+                    border: Border.all(color: color.withValues(alpha: 0.25)),
                   ),
                   child: scan.isUnknown
                       ? Icon(scan.scanType.icon, color: color, size: 22)
@@ -284,7 +306,7 @@ class _LiveScanTileState extends State<LiveScanTile>
                           child: Text(
                             _initials(scan.studentName ?? '?'),
                             style: AppTextStyles.titleMedium.copyWith(
-                              color:      color,
+                              color: color,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -314,7 +336,9 @@ class _LiveScanTileState extends State<LiveScanTile>
                         scan.isUnknown
                             ? '${scan.gateName} · Unregistered'
                             : '${scan.rollNumber} · ${scan.className} · ${scan.gateName}',
-                        style: AppTextStyles.bodyMedium.copyWith(fontSize: 11.5),
+                        style: AppTextStyles.bodyMedium.copyWith(
+                          fontSize: 11.5,
+                        ),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
@@ -328,10 +352,11 @@ class _LiveScanTileState extends State<LiveScanTile>
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 9, vertical: 4,
+                        horizontal: 9,
+                        vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color:        color.withValues(alpha: 0.12),
+                        color: color.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(100),
                       ),
                       child: Row(
@@ -339,16 +364,18 @@ class _LiveScanTileState extends State<LiveScanTile>
                         children: [
                           Icon(scan.scanType.icon, size: 11, color: color),
                           const SizedBox(width: 4),
-                          Text(scan.scanType.label,
+                          Text(
+                            scan.scanType.label,
                             style: AppTextStyles.labelSmall.copyWith(
-                              color: color, fontWeight: FontWeight.w700,
-                            )),
+                              color: color,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 5),
-                    Text(scan.timeAgo,
-                      style: AppTextStyles.labelSmall),
+                    Text(scan.timeAgo, style: AppTextStyles.labelSmall),
                   ],
                 ),
               ],
@@ -374,33 +401,30 @@ class _LiveScanTileState extends State<LiveScanTile>
 // ─────────────────────────────────────────────────────────
 class AttendanceLogTile extends StatelessWidget {
   final AttendanceRecord record;
-  final VoidCallback?    onMarkTap;
+  final VoidCallback? onMarkTap;
 
-  const AttendanceLogTile({
-    super.key,
-    required this.record,
-    this.onMarkTap,
-  });
+  const AttendanceLogTile({super.key, required this.record, this.onMarkTap});
 
   @override
   Widget build(BuildContext context) {
     final color = record.status.color;
 
     return Container(
-      margin:  const EdgeInsets.only(bottom: 8),
+      margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
-        color:        AppColors.bgCard,
+        color: AppColors.bgCard,
         borderRadius: BorderRadius.circular(14),
-        border:       Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         children: [
           // Status bar
           Container(
-            width: 4, height: 48,
+            width: 4,
+            height: 48,
             decoration: BoxDecoration(
-              color:        color,
+              color: color,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -408,16 +432,18 @@ class AttendanceLogTile extends StatelessWidget {
 
           // Avatar
           Container(
-            width:  42, height: 42,
+            width: 42,
+            height: 42,
             decoration: BoxDecoration(
-              color:        color.withValues(alpha: 0.10),
+              color: color.withValues(alpha: 0.10),
               borderRadius: BorderRadius.circular(11),
             ),
             child: Center(
               child: Text(
                 _initials(record.studentName),
                 style: AppTextStyles.labelLarge.copyWith(
-                  color: color, fontWeight: FontWeight.w800,
+                  color: color,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
             ),
@@ -444,35 +470,49 @@ class AttendanceLogTile extends StatelessWidget {
                       Container(
                         margin: const EdgeInsets.only(left: 6),
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 2,
+                          horizontal: 6,
+                          vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color:        AppColors.info.withValues(alpha: 0.12),
+                          color: AppColors.info.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        child: Text('Manual',
+                        child: Text(
+                          'Manual',
                           style: AppTextStyles.labelSmall.copyWith(
                             color: AppColors.info,
-                          )),
+                          ),
+                        ),
                       ),
                   ],
                 ),
                 const SizedBox(height: 3),
                 Row(
                   children: [
-                    Text(
-                      '${record.rollNumber} · ${record.className}',
-                      style: AppTextStyles.bodyMedium.copyWith(fontSize: 11.5),
+                    Expanded(
+                      child: Text(
+                        '${record.className} · ${record.rollNumber}',
+                        style: AppTextStyles.bodyMedium.copyWith(
+                          fontSize: 11.5,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                     if (record.entryTime != null) ...[
                       const SizedBox(width: 8),
-                      Icon(Icons.login_rounded,
-                        size: 11, color: AppColors.textHint),
+                      Icon(
+                        Icons.login_rounded,
+                        size: 11,
+                        color: AppColors.textHint,
+                      ),
                       const SizedBox(width: 3),
-                      Text(record.entryTime!,
+                      Text(
+                        record.entryTime!,
                         style: AppTextStyles.labelSmall.copyWith(
                           color: AppColors.success,
-                        )),
+                        ),
+                      ),
                     ],
                   ],
                 ),
@@ -490,10 +530,12 @@ class AttendanceLogTile extends StatelessWidget {
                 const SizedBox(height: 6),
                 GestureDetector(
                   onTap: onMarkTap,
-                  child: Text('Edit',
+                  child: Text(
+                    'Edit',
                     style: AppTextStyles.labelSmall.copyWith(
                       color: AppColors.primary,
-                    )),
+                    ),
+                  ),
                 ),
               ],
             ],
@@ -533,17 +575,19 @@ class AttendanceFilterTabs extends StatelessWidget {
       child: Row(
         children: [
           _FilterTab(
-            label:    'All',
+            label: 'All',
             selected: selected == null,
-            color:    AppColors.primary,
+            color: AppColors.primary,
             onTap: () => onChanged(null),
           ),
-          ...AttendanceStatus.values.map((s) => _FilterTab(
-            label:    s.label,
-            selected: selected == s,
-            color:    s.color,
-            onTap: () => onChanged(selected == s ? null : s),
-          )),
+          ...AttendanceStatus.values.map(
+            (s) => _FilterTab(
+              label: s.label,
+              selected: selected == s,
+              color: s.color,
+              onTap: () => onChanged(selected == s ? null : s),
+            ),
+          ),
         ],
       ),
     );
@@ -551,9 +595,9 @@ class AttendanceFilterTabs extends StatelessWidget {
 }
 
 class _FilterTab extends StatelessWidget {
-  final String       label;
-  final bool         selected;
-  final Color        color;
+  final String label;
+  final bool selected;
+  final Color color;
   final VoidCallback onTap;
 
   const _FilterTab({
@@ -569,20 +613,20 @@ class _FilterTab extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        margin:   const EdgeInsets.only(right: 8),
-        padding:  const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        margin: const EdgeInsets.only(right: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color:        selected ? color.withValues(alpha: 0.14) : AppColors.bgCard,
+          color: selected ? color.withValues(alpha: 0.14) : AppColors.bgCard,
           borderRadius: BorderRadius.circular(100),
-          border: Border.all(
-            color: selected ? color : AppColors.border,
+          border: Border.all(color: selected ? color : AppColors.border),
+        ),
+        child: Text(
+          label,
+          style: AppTextStyles.labelLarge.copyWith(
+            color: selected ? color : AppColors.textHint,
+            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
           ),
         ),
-        child: Text(label,
-          style: AppTextStyles.labelLarge.copyWith(
-            color:      selected ? color : AppColors.textHint,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-          )),
       ),
     );
   }
@@ -625,32 +669,25 @@ class _MarkManualSheetState extends State<MarkManualSheet> {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        24, 20, 24,
+        24,
+        20,
+        24,
         MediaQuery.of(context).viewInsets.bottom + 32,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Handle
-          Center(
-            child: Container(
-              width:  40, height: 4,
-              margin: const EdgeInsets.only(bottom: 20),
-              decoration: BoxDecoration(
-                color:        AppColors.border,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
+          const BottomSheetGrabHandle(),
 
           // Student info
           Row(
             children: [
               Container(
-                width:  44, height: 44,
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
-                  color:        AppColors.primary.withValues(alpha: 0.12),
+                  color: AppColors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Center(
@@ -662,7 +699,8 @@ class _MarkManualSheetState extends State<MarkManualSheet> {
                         .join()
                         .toUpperCase(),
                     style: AppTextStyles.titleMedium.copyWith(
-                      color: AppColors.primary, fontWeight: FontWeight.w800,
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
@@ -671,10 +709,12 @@ class _MarkManualSheetState extends State<MarkManualSheet> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(widget.record.studentName,
+                  Text(
+                    widget.record.studentName,
                     style: AppTextStyles.titleMedium.copyWith(
                       fontWeight: FontWeight.w700,
-                    )),
+                    ),
+                  ),
                   Text(
                     '${widget.record.rollNumber} · ${widget.record.className}',
                     style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
@@ -690,33 +730,40 @@ class _MarkManualSheetState extends State<MarkManualSheet> {
 
           // Status selector
           Wrap(
-            spacing: 8, runSpacing: 8,
+            spacing: 8,
+            runSpacing: 8,
             children: AttendanceStatus.values
                 .where((s) => s != AttendanceStatus.holiday)
                 .map((s) {
-              final sel = _status == s;
-              return GestureDetector(
-                onTap: () => setState(() => _status = s),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 180),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color:        sel ? s.color.withValues(alpha: 0.14) : AppColors.bgCardLight,
-                    borderRadius: BorderRadius.circular(100),
-                    border: Border.all(
-                      color: sel ? s.color : AppColors.border,
+                  final sel = _status == s;
+                  return GestureDetector(
+                    onTap: () => setState(() => _status = s),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: sel
+                            ? s.color.withValues(alpha: 0.14)
+                            : AppColors.bgCardLight,
+                        borderRadius: BorderRadius.circular(100),
+                        border: Border.all(
+                          color: sel ? s.color : AppColors.border,
+                        ),
+                      ),
+                      child: Text(
+                        s.label,
+                        style: AppTextStyles.labelLarge.copyWith(
+                          color: sel ? s.color : AppColors.textHint,
+                          fontWeight: sel ? FontWeight.w700 : FontWeight.w500,
+                        ),
+                      ),
                     ),
-                  ),
-                  child: Text(s.label,
-                    style: AppTextStyles.labelLarge.copyWith(
-                      color:      sel ? s.color : AppColors.textHint,
-                      fontWeight: sel ? FontWeight.w700 : FontWeight.w500,
-                    )),
-                ),
-              );
-            }).toList(),
+                  );
+                })
+                .toList(),
           ),
           const SizedBox(height: 20),
 
@@ -724,12 +771,12 @@ class _MarkManualSheetState extends State<MarkManualSheet> {
           Text('NOTE (optional)', style: AppTextStyles.labelLarge),
           const SizedBox(height: 8),
           TextField(
-            controller:  _noteCtrl,
-            style:       AppTextStyles.bodyLarge,
+            controller: _noteCtrl,
+            style: AppTextStyles.bodyLarge,
             cursorColor: AppColors.primary,
-            maxLines:    2,
-            decoration:  InputDecoration(
-              hintText:  'e.g. Sick leave, Family emergency…',
+            maxLines: 2,
+            decoration: InputDecoration(
+              hintText: 'e.g. Sick leave, Family emergency…',
               hintStyle: AppTextStyles.bodyMedium.copyWith(
                 color: AppColors.textHint,
               ),

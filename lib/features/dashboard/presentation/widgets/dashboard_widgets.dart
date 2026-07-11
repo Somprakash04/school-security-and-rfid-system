@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:school_rfid_system/core/theme/app_colors.dart';
 import 'package:school_rfid_system/core/theme/app_text_styles.dart';
 import 'package:school_rfid_system/features/dashboard/domain/dashboard_model.dart';
+import 'package:school_rfid_system/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 
 // ─────────────────────────────────────────────────────────
 //  StatCard  (present / absent / late / unknown)
@@ -625,7 +626,7 @@ class _QuickActionItem extends StatelessWidget {
               width:  40,
               height: 40,
               decoration: BoxDecoration(
-                color:        action.color.withOpacity(0.12),
+                color:        action.color.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(11),
               ),
               child: Icon(action.icon, color: action.color, size: 21),
@@ -744,3 +745,136 @@ class AlertBanner extends StatelessWidget {
   }
 }
 
+class DashboardStatGrid extends StatelessWidget {
+  final List<StatCardData> stats;
+
+  const DashboardStatGrid({
+    super.key,
+    required this.stats,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      itemCount: stats.length,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 1,
+      ),
+      itemBuilder: (_, index) {
+        final item = stats[index];
+
+        return StatCard(
+          label: item.label,
+          value: item.value,
+          icon: item.icon,
+          color: item.color,
+          badge: item.badge,
+        );
+      },
+    );
+  }
+}
+
+class DashboardData {
+
+  static List<StatCardData> stats(DashboardLoaded state) {
+
+    return [
+
+      StatCardData(
+        label: 'Present',
+        value: '${state.stats.presentToday}',
+        icon: Icons.check_circle_rounded,
+        color: AppColors.success,
+        badge: '+12 vs yesterday',
+      ),
+
+      StatCardData(
+        label: 'Absent',
+        value: '${state.stats.absentToday}',
+        icon: Icons.cancel_rounded,
+        color: AppColors.error,
+        badge: '-8 vs yesterday',
+      ),
+
+      StatCardData(
+        label: 'Late Arrivals',
+        value: '${state.stats.lateToday}',
+        icon: Icons.schedule_rounded,
+        color: AppColors.warning,
+      ),
+
+      StatCardData(
+        label: 'Active Devices',
+        value: '${state.stats.activeDevices}',
+        icon: Icons.router_rounded,
+        color: AppColors.info,
+        badge: 'Online',
+      ),
+    ];
+  }
+
+}
+
+// Dashboard Quick Actions--
+// Quick actions definition
+class DashboardQuickActions {
+
+  static const actions = [
+
+    QuickAction(
+      label: 'Add Student',
+      icon: Icons.person_add_rounded,
+      color: AppColors.primary,
+      route: '/admin/students/add',
+    ),
+    QuickAction(
+      label: 'RFID Cards',
+      icon: Icons.credit_card_rounded,
+      color: AppColors.info,
+      route: '/admin/rfid',
+    ),
+    QuickAction(
+      label: 'Reports',
+      icon: Icons.bar_chart_rounded,
+      color: AppColors.adminColor,
+      route: '/admin/reports',
+    ),
+    QuickAction(
+      label: 'Devices',
+      icon: Icons.devices_rounded,
+      color: AppColors.warning,
+      route: '/admin/devices',
+    ),
+    QuickAction(
+      label: 'Teachers',
+      icon: Icons.school_rounded,
+      color: AppColors.teacherColor,
+      route: '/admin/teachers',
+    ),
+    QuickAction(
+      label: 'Live Feed',
+      icon: Icons.wifi_tethering_rounded,
+      color: AppColors.error,
+      route: '/admin/live',
+    ),
+    QuickAction(
+      label: 'Security',
+      icon: Icons.security_rounded,
+      color: AppColors.parentColor,
+      route: '/admin/security',
+    ),
+    QuickAction(
+      label: 'Settings',
+      icon: Icons.settings_rounded,
+      color: AppColors.textHint,
+      route: '/profile',
+    ),
+  ];
+
+}

@@ -40,9 +40,8 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
   int get _presentCount => _statusMap.values
       .where((s) => s == AttendanceStatus.present || s == AttendanceStatus.late)
       .length;
-  int get _absentCount => _statusMap.values
-      .where((s) => s == AttendanceStatus.absent)
-      .length;
+  int get _absentCount =>
+      _statusMap.values.where((s) => s == AttendanceStatus.absent).length;
 
   void _markAll(AttendanceStatus status) {
     setState(() {
@@ -65,9 +64,9 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content:         Text('Attendance saved successfully'),
+          content: Text('Attendance saved successfully'),
           backgroundColor: AppColors.success,
-          behavior:        SnackBarBehavior.floating,
+          behavior: SnackBarBehavior.floating,
         ),
       );
     }
@@ -83,10 +82,12 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Mark Attendance', style: AppTextStyles.titleLarge),
-            Text(widget.className,
+            Text(
+              widget.className,
               style: AppTextStyles.labelSmall.copyWith(
                 color: AppColors.teacherColor,
-              )),
+              ),
+            ),
           ],
         ),
         leading: const BackIconButton(),
@@ -96,53 +97,63 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
         children: [
           // ── Summary header ────────────────────────────
           Container(
-            margin:  const EdgeInsets.fromLTRB(20, 8, 20, 0),
+            margin: const EdgeInsets.fromLTRB(20, 8, 20, 0),
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color:        AppColors.bgCard,
+              color: AppColors.bgCard,
               borderRadius: BorderRadius.circular(16),
-              border:       Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.border),
             ),
-            child: Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _SummaryCount(
-                  value: _classStudents.length,
-                  label: 'Total',
-                  color: AppColors.primary,
-                ),
-                const SizedBox(width: 12),
-                _SummaryCount(
-                  value: _presentCount,
-                  label: 'Present',
-                  color: AppColors.success,
-                ),
-                const SizedBox(width: 12),
-                _SummaryCount(
-                  value: _absentCount,
-                  label: 'Absent',
-                  color: AppColors.error,
-                ),
-                const Spacer(),
-                // Mark all actions
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                ResponsiveWrapGrid(
+                  minItemWidth: 84,
                   children: [
-                    GestureDetector(
-                      onTap: () => _markAll(AttendanceStatus.present),
-                      child: Text('All Present',
-                        style: AppTextStyles.labelLarge.copyWith(
-                          color: AppColors.success,
-                        )),
+                    MetricStatCard(
+                      value: '${_classStudents.length}',
+                      label: 'Total',
+                      color: AppColors.primary,
                     ),
-                    const SizedBox(height: 4),
-                    GestureDetector(
-                      onTap: () => _markAll(AttendanceStatus.absent),
-                      child: Text('All Absent',
-                        style: AppTextStyles.labelLarge.copyWith(
-                          color: AppColors.error,
-                        )),
+                    MetricStatCard(
+                      value: '$_presentCount',
+                      label: 'Present',
+                      color: AppColors.success,
+                    ),
+                    MetricStatCard(
+                      value: '$_absentCount',
+                      label: 'Absent',
+                      color: AppColors.error,
                     ),
                   ],
+                ),
+                const SizedBox(height: 10),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      GestureDetector(
+                        onTap: () => _markAll(AttendanceStatus.present),
+                        child: Text(
+                          'All Present',
+                          style: AppTextStyles.labelLarge.copyWith(
+                            color: AppColors.success,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      GestureDetector(
+                        onTap: () => _markAll(AttendanceStatus.absent),
+                        child: Text(
+                          'All Absent',
+                          style: AppTextStyles.labelLarge.copyWith(
+                            color: AppColors.error,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -153,14 +164,15 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 6),
             child: Row(
               children: [
-                const Icon(Icons.calendar_today_rounded,
-                  size: 14, color: AppColors.textHint),
+                const Icon(
+                  Icons.calendar_today_rounded,
+                  size: 14,
+                  color: AppColors.textHint,
+                ),
                 const SizedBox(width: 6),
-                Text(_todayLabel,
-                  style: AppTextStyles.bodyMedium),
+                Text(_todayLabel, style: AppTextStyles.bodyMedium),
                 const Spacer(),
-                Text('Tap to change status',
-                  style: AppTextStyles.labelSmall),
+                Text('Tap to change status', style: AppTextStyles.labelSmall),
               ],
             ),
           ),
@@ -168,14 +180,14 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
           // ── Student list ──────────────────────────────
           Expanded(
             child: ListView.builder(
-              padding:     const EdgeInsets.fromLTRB(20, 4, 20, 100),
-              itemCount:   _classStudents.length,
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 100),
+              itemCount: _classStudents.length,
               itemBuilder: (_, i) {
                 final record = _classStudents[i];
                 final status = _statusMap[record.studentId]!;
                 return _ManualMarkTile(
-                  record:   record,
-                  status:   status,
+                  record: record,
+                  status: status,
                   onStatusChanged: (s) =>
                       setState(() => _statusMap[record.studentId] = s),
                 );
@@ -188,18 +200,18 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
       // ── Submit FAB ────────────────────────────────────
       bottomNavigationBar: Container(
         padding: EdgeInsets.fromLTRB(
-          20, 12, 20,
+          20,
+          12,
+          20,
           MediaQuery.of(context).padding.bottom + 12,
         ),
         decoration: BoxDecoration(
-          color:  AppColors.bgCard,
-          border: Border(
-            top: BorderSide(color: AppColors.border),
-          ),
+          color: AppColors.bgCard,
+          border: Border(top: BorderSide(color: AppColors.border)),
         ),
         child: PrimaryButton(
-          label:     'Save Attendance',
-          icon:      Icons.save_rounded,
+          label: 'Save Attendance',
+          icon: Icons.save_rounded,
           isLoading: _isSubmitting,
           onPressed: _submit,
         ),
@@ -210,40 +222,21 @@ class _MarkAttendanceScreenState extends State<MarkAttendanceScreen> {
   String get _todayLabel {
     final now = DateTime.now();
     const months = [
-      'Jan','Feb','Mar','Apr','May','Jun',
-      'Jul','Aug','Sep','Oct','Nov','Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
-    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     return '${days[now.weekday - 1]}, ${now.day} ${months[now.month - 1]} ${now.year}';
-  }
-}
-
-// ─────────────────────────────────────────────────────────
-//  Summary count badge
-// ─────────────────────────────────────────────────────────
-class _SummaryCount extends StatelessWidget {
-  final int    value;
-  final String label;
-  final Color  color;
-
-  const _SummaryCount({
-    required this.value,
-    required this.label,
-    required this.color,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text('$value',
-          style: AppTextStyles.headlineMedium.copyWith(
-            color: color, fontSize: 22,
-          )),
-        Text(label,
-          style: AppTextStyles.labelSmall.copyWith(color: color)),
-      ],
-    );
   }
 }
 
@@ -251,8 +244,8 @@ class _SummaryCount extends StatelessWidget {
 //  Manual mark tile — tap cycles through statuses
 // ─────────────────────────────────────────────────────────
 class _ManualMarkTile extends StatelessWidget {
-  final AttendanceRecord   record;
-  final AttendanceStatus   status;
+  final AttendanceRecord record;
+  final AttendanceStatus status;
   final ValueChanged<AttendanceStatus> onStatusChanged;
 
   const _ManualMarkTile({
@@ -269,7 +262,7 @@ class _ManualMarkTile extends StatelessWidget {
   ];
 
   void _cycleStatus() {
-    final idx  = _cycle.indexOf(status);
+    final idx = _cycle.indexOf(status);
     final next = _cycle[(idx + 1) % _cycle.length];
     onStatusChanged(next);
   }
@@ -291,14 +284,14 @@ class _ManualMarkTile extends StatelessWidget {
       onTap: _cycleStatus,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        margin:  const EdgeInsets.only(bottom: 8),
+        margin: const EdgeInsets.only(bottom: 8),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color:        status == AttendanceStatus.present
-                          ? AppColors.success.withOpacity(0.05)
-                          : status == AttendanceStatus.absent
-                              ? AppColors.error.withOpacity(0.05)
-                              : AppColors.bgCard,
+          color: status == AttendanceStatus.present
+              ? AppColors.success.withOpacity(0.05)
+              : status == AttendanceStatus.absent
+              ? AppColors.error.withOpacity(0.05)
+              : AppColors.bgCard,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: status == AttendanceStatus.absent
@@ -310,16 +303,20 @@ class _ManualMarkTile extends StatelessWidget {
           children: [
             // Avatar
             Container(
-              width:  44, height: 44,
+              width: 44,
+              height: 44,
               decoration: BoxDecoration(
-                color:        color.withOpacity(0.12),
+                color: color.withOpacity(0.12),
                 borderRadius: BorderRadius.circular(11),
               ),
               child: Center(
-                child: Text(_initials(record.studentName),
+                child: Text(
+                  _initials(record.studentName),
                   style: AppTextStyles.titleMedium.copyWith(
-                    color: color, fontWeight: FontWeight.w800,
-                  )),
+                    color: color,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
             ),
             const SizedBox(width: 12),
@@ -329,10 +326,12 @@ class _ManualMarkTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(record.studentName,
+                  Text(
+                    record.studentName,
                     style: AppTextStyles.titleMedium.copyWith(
                       fontWeight: FontWeight.w700,
-                    )),
+                    ),
+                  ),
                   Text(
                     '${record.rollNumber} · ${record.className}',
                     style: AppTextStyles.bodyMedium.copyWith(fontSize: 12),
@@ -347,22 +346,27 @@ class _ManualMarkTile extends StatelessWidget {
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 14, vertical: 7,
+                    horizontal: 14,
+                    vertical: 7,
                   ),
                   decoration: BoxDecoration(
-                    color:        color.withOpacity(0.14),
+                    color: color.withOpacity(0.14),
                     borderRadius: BorderRadius.circular(100),
-                    border:       Border.all(color: color.withOpacity(0.4)),
+                    border: Border.all(color: color.withOpacity(0.4)),
                   ),
-                  child: Text(status.label,
+                  child: Text(
+                    status.label,
                     style: AppTextStyles.labelLarge.copyWith(
-                      color:      color,
+                      color: color,
                       fontWeight: FontWeight.w700,
-                    )),
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 4),
-                Text('tap to change',
-                  style: AppTextStyles.labelSmall.copyWith(fontSize: 9)),
+                Text(
+                  'tap to change',
+                  style: AppTextStyles.labelSmall.copyWith(fontSize: 9),
+                ),
               ],
             ),
           ],

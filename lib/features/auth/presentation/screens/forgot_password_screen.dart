@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:school_rfid_system/core/constants/app_constants.dart';
 import 'package:school_rfid_system/core/constants/app_colors.dart';
 import 'package:school_rfid_system/core/constants/app_text_styles.dart';
 import 'package:school_rfid_system/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:school_rfid_system/features/auth/presentation/screens/otp_screen.dart';
 import 'package:school_rfid_system/features/auth/presentation/widgets/step_indecator.dart';
 import 'package:school_rfid_system/shared/widgets/shared_widgets.dart';
 
@@ -15,7 +16,7 @@ class ForgotPasswordScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
-  final _formKey   = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
 
   @override
@@ -37,18 +38,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return BlocConsumer<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is OtpSent) {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => OtpScreen(
-                email:     state.email,
-                otpPurpose: OtpPurpose.passwordReset,
-              ),
-            ),
-          );
+          final email = Uri.encodeComponent(state.email);
+          context.push('${RouteNames.otp}?email=$email&purpose=reset');
         } else if (state is AuthError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content:         Text(state.message),
+              content: Text(state.message),
               backgroundColor: AppColors.error,
             ),
           );
@@ -72,9 +67,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     const SizedBox(height: 32),
 
                     // ── Lock Illustration ──────────────────────
-                    Center(
-                      child: _LockIllustration(),
-                    ),
+                    Center(child: _LockIllustration()),
                     const SizedBox(height: 36),
 
                     // ── Step progress ──────────────────────────
@@ -82,7 +75,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     const SizedBox(height: 28),
 
                     // ── Header ─────────────────────────────────
-                    Text('Reset your\npassword', style: AppTextStyles.displayMedium),
+                    Text(
+                      'Reset your\npassword',
+                      style: AppTextStyles.displayMedium,
+                    ),
                     const SizedBox(height: 12),
                     Text(
                       'Enter your registered email address. We\'ll send a 6-digit OTP to verify your identity.',
@@ -92,14 +88,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                     // ── Email Field ────────────────────────────
                     AppTextField(
-                      controller:   _emailCtrl,
-                      label:        'Registered Email',
-                      hint:         'your@school.edu',
+                      controller: _emailCtrl,
+                      label: 'Registered Email',
+                      hint: 'your@school.edu',
                       keyboardType: TextInputType.emailAddress,
                       prefixIcon: const Padding(
                         padding: EdgeInsets.all(14),
-                        child: Icon(Icons.mail_outline_rounded,
-                            size: 20, color: AppColors.textHint),
+                        child: Icon(
+                          Icons.mail_outline_rounded,
+                          size: 20,
+                          color: AppColors.textHint,
+                        ),
                       ),
                       validator: (v) {
                         if (v == null || v.isEmpty) return 'Email is required';
@@ -111,8 +110,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                     // ── Send OTP Button ────────────────────────
                     PrimaryButton(
-                      label:     'Send OTP',
-                      icon:      Icons.send_rounded,
+                      label: 'Send OTP',
+                      icon: Icons.send_rounded,
                       isLoading: isLoading,
                       onPressed: _sendOtp,
                     ),
@@ -122,16 +121,16 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     // ── Back to login ──────────────────────────
                     Center(
                       child: GestureDetector(
-                        onTap: () => Navigator.of(context).pop(),
+                        onTap: () => context.go(RouteNames.login),
                         child: RichText(
                           text: TextSpan(
-                            text:  'Remember your password? ',
+                            text: 'Remember your password? ',
                             style: AppTextStyles.bodyMedium,
                             children: [
                               TextSpan(
-                                text:  'Sign In',
+                                text: 'Sign In',
                                 style: AppTextStyles.bodyMedium.copyWith(
-                                  color:      AppColors.primary,
+                                  color: AppColors.primary,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -150,6 +149,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 }
+
 // ─────────────────────────────────────────────────────────
 //  Lock illustration widget
 // ─────────────────────────────────────────────────────────
@@ -161,10 +161,10 @@ class _LockIllustration extends StatelessWidget {
       children: [
         // dashed ring
         Container(
-          width:  110,
+          width: 110,
           height: 110,
           decoration: BoxDecoration(
-            shape:  BoxShape.circle,
+            shape: BoxShape.circle,
             border: Border.all(
               color: AppColors.primary.withOpacity(0.2),
               width: 1,
@@ -174,33 +174,33 @@ class _LockIllustration extends StatelessWidget {
         ),
         // main box
         Container(
-          width:  88,
+          width: 88,
           height: 88,
           decoration: BoxDecoration(
-            color:        AppColors.bgCard,
+            color: AppColors.bgCard,
             borderRadius: BorderRadius.circular(24),
-            border:       Border.all(color: AppColors.borderLight),
+            border: Border.all(color: AppColors.borderLight),
           ),
           child: const Icon(
             Icons.lock_outline_rounded,
-            size:  40,
+            size: 40,
             color: AppColors.primary,
           ),
         ),
         // green dot
         Positioned(
-          top:   4,
+          top: 4,
           right: 10,
           child: Container(
-            width:  14,
+            width: 14,
             height: 14,
             decoration: BoxDecoration(
-              color:  AppColors.primary,
-              shape:  BoxShape.circle,
+              color: AppColors.primary,
+              shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color:       AppColors.primary.withOpacity(0.5),
-                  blurRadius:  8,
+                  color: AppColors.primary.withOpacity(0.5),
+                  blurRadius: 8,
                 ),
               ],
             ),

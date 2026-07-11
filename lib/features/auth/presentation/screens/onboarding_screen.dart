@@ -135,14 +135,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         : Icons.arrow_forward_rounded,
                     onPressed: _nextPage,
                   ),
-
-                  if (_currentPage < _pages.length - 1) ...[
-                    const SizedBox(height: 12),
-                    SecondaryButton(
-                      label: 'Sign In Instead',
-                      onPressed: _goToLogin,
-                    ),
-                  ],
                 ],
               ),
             ),

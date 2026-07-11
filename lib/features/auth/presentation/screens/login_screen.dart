@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:school_rfid_system/core/constants/app_constants.dart';
 import 'package:school_rfid_system/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_rfid_system/core/theme/app_colors.dart';
 import 'package:school_rfid_system/core/theme/app_text_styles.dart';
 import 'package:school_rfid_system/features/auth/presentation/widgets/role_tab.dart';
 import 'package:school_rfid_system/shared/widgets/shared_widgets.dart';
 import 'package:school_rfid_system/features/auth/domain/user_model.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -16,29 +18,30 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen>
     with SingleTickerProviderStateMixin {
-  final _formKey    = GlobalKey<FormState>();
-  final _emailCtrl  = TextEditingController();
-  final _passCtrl   = TextEditingController();
-  bool   _obscure   = true;
-  UserRole _role    = UserRole.admin;
+  final _formKey = GlobalKey<FormState>();
+  final _emailCtrl = TextEditingController();
+  final _passCtrl = TextEditingController();
+  bool _obscure = true;
+  UserRole _role = UserRole.admin;
 
   late final AnimationController _animCtrl;
-  late final Animation<double>   _fadeAnim;
-  late final Animation<Offset>   _slideAnim;
+  late final Animation<double> _fadeAnim;
+  late final Animation<Offset> _slideAnim;
 
   @override
   void initState() {
     super.initState();
     _animCtrl = AnimationController(
-      vsync:    this,
+      vsync: this,
       duration: const Duration(milliseconds: 600),
     );
-    _fadeAnim  = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(parent: _animCtrl, curve: Curves.easeIn),
-    );
+    _fadeAnim = Tween<double>(
+      begin: 0,
+      end: 1,
+    ).animate(CurvedAnimation(parent: _animCtrl, curve: Curves.easeIn));
     _slideAnim = Tween<Offset>(
       begin: const Offset(0, 0.06),
-      end:   Offset.zero,
+      end: Offset.zero,
     ).animate(CurvedAnimation(parent: _animCtrl, curve: Curves.easeOut));
 
     _animCtrl.forward();
@@ -57,9 +60,9 @@ class _LoginScreenState extends State<LoginScreen>
     if (!_formKey.currentState!.validate()) return;
     context.read<AuthBloc>().add(
       LoginRequested(
-        email:    _emailCtrl.text.trim(),
+        email: _emailCtrl.text.trim(),
         password: _passCtrl.text,
-        role:     _role,
+        role: _role,
       ),
     );
   }
@@ -74,7 +77,7 @@ class _LoginScreenState extends State<LoginScreen>
         } else if (state is AuthError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content:         Text(state.message),
+              content: Text(state.message),
               backgroundColor: AppColors.error,
             ),
           );
@@ -103,7 +106,10 @@ class _LoginScreenState extends State<LoginScreen>
                         const SizedBox(height: 28),
 
                         // ── Header ─────────────────────────────
-                        Text('Welcome back', style: AppTextStyles.displayMedium),
+                        Text(
+                          'Welcome back',
+                          style: AppTextStyles.displayMedium,
+                        ),
                         const SizedBox(height: 6),
                         Text(
                           'Sign in to your EduGuard account',
@@ -120,15 +126,18 @@ class _LoginScreenState extends State<LoginScreen>
 
                         // ── Email field ────────────────────────
                         AppTextField(
-                          controller:    _emailCtrl,
-                          label:         'Email / Employee ID',
-                          hint:          'admin@school.edu',
-                          keyboardType:  TextInputType.emailAddress,
+                          controller: _emailCtrl,
+                          label: 'Email / Employee ID',
+                          hint: 'admin@school.edu',
+                          keyboardType: TextInputType.emailAddress,
                           textInputAction: TextInputAction.next,
                           prefixIcon: const Padding(
                             padding: EdgeInsets.all(14),
-                            child: Icon(Icons.alternate_email_rounded,
-                                size: 20, color: AppColors.textHint),
+                            child: Icon(
+                              Icons.alternate_email_rounded,
+                              size: 20,
+                              color: AppColors.textHint,
+                            ),
                           ),
                           validator: (v) {
                             if (v == null || v.isEmpty) {
@@ -144,28 +153,33 @@ class _LoginScreenState extends State<LoginScreen>
 
                         // ── Password field ─────────────────────
                         AppTextField(
-                          controller:     _passCtrl,
-                          label:          'Password',
-                          hint:           '••••••••',
-                          obscureText:    _obscure,
+                          controller: _passCtrl,
+                          label: 'Password',
+                          hint: '••••••••',
+                          obscureText: _obscure,
                           textInputAction: TextInputAction.done,
                           prefixIcon: const Padding(
                             padding: EdgeInsets.all(14),
-                            child: Icon(Icons.lock_outline_rounded,
-                                size: 20, color: AppColors.textHint),
+                            child: Icon(
+                              Icons.lock_outline_rounded,
+                              size: 20,
+                              color: AppColors.textHint,
+                            ),
                           ),
                           suffixIcon: IconButton(
                             icon: Icon(
                               _obscure
                                   ? Icons.visibility_off_outlined
                                   : Icons.visibility_outlined,
-                              size:  20,
+                              size: 20,
                               color: AppColors.textHint,
                             ),
-                            onPressed: () => setState(() => _obscure = !_obscure),
+                            onPressed: () =>
+                                setState(() => _obscure = !_obscure),
                           ),
                           validator: (v) {
-                            if (v == null || v.isEmpty) return 'Password is required';
+                            if (v == null || v.isEmpty)
+                              return 'Password is required';
                             if (v.length < 6) return 'Min 6 characters';
                             return null;
                           },
@@ -177,7 +191,7 @@ class _LoginScreenState extends State<LoginScreen>
                           alignment: Alignment.centerRight,
                           child: GestureDetector(
                             onTap: () {
-                              context.push('/auth/forgot');
+                              context.push(RouteNames.forgotPassword);
                             },
                             child: Text(
                               'Forgot password?',
@@ -191,7 +205,7 @@ class _LoginScreenState extends State<LoginScreen>
 
                         // ── Sign In button ─────────────────────
                         PrimaryButton(
-                          label:     'Sign In',
+                          label: 'Sign In',
                           isLoading: isLoading,
                           onPressed: _onLogin,
                         ),
@@ -203,13 +217,13 @@ class _LoginScreenState extends State<LoginScreen>
                         Center(
                           child: RichText(
                             text: TextSpan(
-                              text:  'New to EduGuard? ',
+                              text: 'New to EduGuard? ',
                               style: AppTextStyles.bodyMedium,
                               children: [
                                 TextSpan(
-                                  text:  'Contact your school admin',
+                                  text: 'Contact your school admin',
                                   style: AppTextStyles.bodyMedium.copyWith(
-                                    color:      AppColors.primary,
+                                    color: AppColors.primary,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),

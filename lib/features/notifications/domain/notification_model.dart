@@ -90,7 +90,7 @@ class AppNotification {
   static List<AppNotification> get mockList => [
     AppNotification(
       id: 1, type: NotifType.entryAlert,
-      title: 'Aisha Khan entered school',
+      title: 'Arun entered school',
       body:  'Entry scanned at Main Gate — 07:52 AM',
       createdAt: DateTime.now().subtract(const Duration(minutes: 3)),
       isRead: false,
@@ -111,7 +111,7 @@ class AppNotification {
     ),
     AppNotification(
       id: 4, type: NotifType.exitAlert,
-      title: 'Hassan Raza left school',
+      title: 'Karan left school',
       body:  'Exit scanned at Main Gate — 03:28 PM',
       createdAt: DateTime.now().subtract(const Duration(hours: 2)),
       isRead: true,

@@ -1,26 +1,22 @@
-
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:school_rfid_system/core/constants/app_constants.dart';
 import 'package:school_rfid_system/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:school_rfid_system/core/theme/app_colors.dart';
 import 'package:school_rfid_system/core/theme/app_text_styles.dart';
-import 'package:school_rfid_system/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:school_rfid_system/shared/widgets/shared_widgets.dart';
 import 'package:school_rfid_system/features/auth/presentation/widgets/step_indecator.dart';
 
 enum OtpPurpose { passwordReset, phoneVerification }
 
 class OtpScreen extends StatefulWidget {
-  final String     email;
+  final String email;
   final OtpPurpose otpPurpose;
 
-  const OtpScreen({
-    super.key,
-    required this.email,
-    required this.otpPurpose,
-  });
+  const OtpScreen({super.key, required this.email, required this.otpPurpose});
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -30,14 +26,18 @@ class _OtpScreenState extends State<OtpScreen> {
   static const int _otpLength = 6;
   static const int _timerSeconds = 300; // 5 min
 
-  final List<TextEditingController> _controllers =
-      List.generate(_otpLength, (_) => TextEditingController());
-  final List<FocusNode> _focusNodes =
-      List.generate(_otpLength, (_) => FocusNode());
+  final List<TextEditingController> _controllers = List.generate(
+    _otpLength,
+    (_) => TextEditingController(),
+  );
+  final List<FocusNode> _focusNodes = List.generate(
+    _otpLength,
+    (_) => FocusNode(),
+  );
 
   late Timer _timer;
-  int  _remainingSeconds = _timerSeconds;
-  bool _canResend        = false;
+  int _remainingSeconds = _timerSeconds;
+  bool _canResend = false;
 
   @override
   void initState() {
@@ -47,7 +47,7 @@ class _OtpScreenState extends State<OtpScreen> {
 
   void _startTimer() {
     _remainingSeconds = _timerSeconds;
-    _canResend        = false;
+    _canResend = false;
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (_remainingSeconds <= 0) {
         _timer.cancel();
@@ -64,8 +64,7 @@ class _OtpScreenState extends State<OtpScreen> {
     return '$m:$s';
   }
 
-  String get _otpValue =>
-      _controllers.map((c) => c.text).join();
+  String get _otpValue => _controllers.map((c) => c.text).join();
 
   void _onDigitChanged(String value, int index) {
     if (value.isNotEmpty) {
@@ -115,9 +114,7 @@ class _OtpScreenState extends State<OtpScreen> {
     }
     _focusNodes[0].requestFocus();
     _startTimer();
-    context.read<AuthBloc>().add(
-      SendOtpRequested(email: widget.email),
-    );
+    context.read<AuthBloc>().add(SendOtpRequested(email: widget.email));
   }
 
   @override
@@ -138,19 +135,14 @@ class _OtpScreenState extends State<OtpScreen> {
       listener: (context, state) {
         if (state is OtpVerified) {
           if (widget.otpPurpose == OtpPurpose.passwordReset) {
-            Navigator.of(context).pushReplacement(
-              MaterialPageRoute(
-                builder: (_) => ResetPasswordScreen(
-                  email: widget.email,
-                  otp:   _otpValue,
-                ),
-              ),
-            );
+            final email = Uri.encodeComponent(widget.email);
+            final otp = Uri.encodeComponent(_otpValue);
+            context.go('${RouteNames.resetPassword}?email=$email&otp=$otp');
           }
         } else if (state is AuthError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content:         Text(state.message),
+              content: Text(state.message),
               backgroundColor: AppColors.error,
             ),
           );
@@ -196,13 +188,13 @@ class _OtpScreenState extends State<OtpScreen> {
                     child: RichText(
                       textAlign: TextAlign.center,
                       text: TextSpan(
-                        text:  'We sent a 6-digit code to\n',
+                        text: 'We sent a 6-digit code to\n',
                         style: AppTextStyles.bodyMedium,
                         children: [
                           TextSpan(
-                            text:  _maskEmail(widget.email),
+                            text: _maskEmail(widget.email),
                             style: AppTextStyles.bodyMedium.copyWith(
-                              color:      AppColors.textPrimary,
+                              color: AppColors.textPrimary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -219,11 +211,11 @@ class _OtpScreenState extends State<OtpScreen> {
                       _otpLength,
                       (i) => _OtpDigitBox(
                         controller: _controllers[i],
-                        focusNode:  _focusNodes[i],
-                        onChanged:  (v) => _onDigitChanged(v, i),
-                        onKey:      (e) => _onKeyEvent(e, i),
-                        isFilled:   _controllers[i].text.isNotEmpty,
-                        isFocused:  _focusNodes[i].hasFocus,
+                        focusNode: _focusNodes[i],
+                        onChanged: (v) => _onDigitChanged(v, i),
+                        onKey: (e) => _onKeyEvent(e, i),
+                        isFilled: _controllers[i].text.isNotEmpty,
+                        isFocused: _focusNodes[i].hasFocus,
                       ),
                     ),
                   ),
@@ -235,13 +227,13 @@ class _OtpScreenState extends State<OtpScreen> {
                         ? const SizedBox.shrink()
                         : RichText(
                             text: TextSpan(
-                              text:  'Code expires in ',
+                              text: 'Code expires in ',
                               style: AppTextStyles.bodyMedium,
                               children: [
                                 TextSpan(
-                                  text:  _formattedTime,
+                                  text: _formattedTime,
                                   style: AppTextStyles.bodyMedium.copyWith(
-                                    color:      AppColors.primary,
+                                    color: AppColors.primary,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -257,15 +249,15 @@ class _OtpScreenState extends State<OtpScreen> {
                       onTap: _canResend ? _resendOtp : null,
                       child: RichText(
                         text: TextSpan(
-                          text:  "Didn't receive it? ",
+                          text: "Didn't receive it? ",
                           style: AppTextStyles.bodyMedium,
                           children: [
                             TextSpan(
-                              text:  'Resend OTP',
+                              text: 'Resend OTP',
                               style: AppTextStyles.bodyMedium.copyWith(
-                                color:      _canResend
-                                              ? AppColors.primary
-                                              : AppColors.textHint,
+                                color: _canResend
+                                    ? AppColors.primary
+                                    : AppColors.textHint,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -278,11 +270,11 @@ class _OtpScreenState extends State<OtpScreen> {
 
                   // ── Verify Button ──────────────────────────
                   PrimaryButton(
-                    label:     'Verify Code',
+                    label: 'Verify Code',
                     isLoading: isLoading,
                     onPressed: _otpValue.length == _otpLength
-                                 ? _verifyOtp
-                                 : null,
+                        ? _verifyOtp
+                        : null,
                   ),
                 ],
               ),
@@ -296,7 +288,7 @@ class _OtpScreenState extends State<OtpScreen> {
   String _maskEmail(String email) {
     final parts = email.split('@');
     if (parts.length != 2) return email;
-    final name   = parts[0];
+    final name = parts[0];
     final domain = parts[1];
     final masked = name.length > 3
         ? '${name.substring(0, 3)}${'•' * (name.length - 3)}'
@@ -315,35 +307,35 @@ class _OtpIconWidget extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         Container(
-          width:  80,
+          width: 80,
           height: 80,
           decoration: BoxDecoration(
-            color:        AppColors.bgCard,
+            color: AppColors.bgCard,
             borderRadius: BorderRadius.circular(22),
-            border:       Border.all(color: AppColors.borderLight),
+            border: Border.all(color: AppColors.borderLight),
           ),
           child: const Icon(
             Icons.mark_email_read_outlined,
-            size:  38,
+            size: 38,
             color: AppColors.primary,
           ),
         ),
         Positioned(
-          top:   -8,
+          top: -8,
           right: -8,
           child: Container(
-            width:  26,
+            width: 26,
             height: 26,
             decoration: BoxDecoration(
-              color:        AppColors.primary,
-              shape:        BoxShape.circle,
-              border:       Border.all(color: AppColors.bgDeep, width: 2),
+              color: AppColors.primary,
+              shape: BoxShape.circle,
+              border: Border.all(color: AppColors.bgDeep, width: 2),
             ),
             child: Center(
               child: Text(
                 '6',
                 style: AppTextStyles.labelLarge.copyWith(
-                  color:      AppColors.bgDark,
+                  color: AppColors.bgDark,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -359,12 +351,12 @@ class _OtpIconWidget extends StatelessWidget {
 //  Single OTP digit box
 // ─────────────────────────────────────────────────────────
 class _OtpDigitBox extends StatelessWidget {
-  final TextEditingController      controller;
-  final FocusNode                  focusNode;
-  final ValueChanged<String>       onChanged;
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final ValueChanged<String> onChanged;
   final void Function(RawKeyEvent) onKey;
-  final bool                       isFilled;
-  final bool                       isFocused;
+  final bool isFilled;
+  final bool isFocused;
 
   const _OtpDigitBox({
     required this.controller,
@@ -379,31 +371,31 @@ class _OtpDigitBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return RawKeyboardListener(
       focusNode: FocusNode(),
-      onKey:     onKey,
+      onKey: onKey,
       child: SizedBox(
-        width:  46,
+        width: 46,
         height: 56,
         child: TextFormField(
-          controller:    controller,
-          focusNode:     focusNode,
-          textAlign:     TextAlign.center,
-          maxLength:     1,
-          keyboardType:  TextInputType.number,
+          controller: controller,
+          focusNode: focusNode,
+          textAlign: TextAlign.center,
+          maxLength: 1,
+          keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          onChanged:     onChanged,
+          onChanged: onChanged,
           style: AppTextStyles.headlineMedium.copyWith(
             color: isFilled ? AppColors.primary : AppColors.textPrimary,
           ),
           cursorColor: AppColors.primary,
           decoration: InputDecoration(
             counterText: '',
-            filled:      true,
-            fillColor:   isFilled
-                           ? AppColors.primary.withOpacity(0.08)
-                           : AppColors.bgCardLight,
+            filled: true,
+            fillColor: isFilled
+                ? AppColors.primary.withOpacity(0.08)
+                : AppColors.bgCardLight,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide:   const BorderSide(color: AppColors.border),
+              borderSide: const BorderSide(color: AppColors.border),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
@@ -413,10 +405,7 @@ class _OtpDigitBox extends StatelessWidget {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(
-                color: AppColors.primary,
-                width: 2,
-              ),
+              borderSide: const BorderSide(color: AppColors.primary, width: 2),
             ),
           ),
         ),
